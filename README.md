@@ -1,10 +1,10 @@
-# LayerCat3D vitrin taslağı
+# LayerCat3D mağaza vitrini
 
-Statik GitHub Pages mağaza vitrini; sipariş, ödeme ve güncel stok Shopier'de kalır. Sitede ikinci bir sepet yoktur. Mevcut ürün medyaları depoda korunmuştur; vitrin 12 Aralık 2026'da LayerCat Shopier mağazasında doğrulanan 10 ürünü gösterir.
+Statik GitHub Pages vitrini. Site kataloğu 44 tasarımı gösterir; bunlardan 40'ı LayerCat Shopier mağazasındaki eşleşen fiziksel ilanlara bağlanır, 4 eski tasarım satışa kapalı arşiv kaydıdır. Sipariş ve ödeme Shopier'de; özel / toplu işlerin iletişim noktası WhatsApp'tır.
 
-## Önizleme
-- Python 3 ile `python scripts/build.py` çalıştırın.
-- `python -m http.server 8765` çalıştırıp tarayıcıda `http://localhost:8765/` açın.
-- Fiyat veya ürün değişikliğinde ürünün Shopier kaydını güncelleyin, sonra `scripts/catalog.json` içindeki vitrin kopyasını eşitleyip sayfaları yeniden üretin. Butonlar her zaman ilgili Shopier ürününe gider. Bu taslak otomatik stok/fiyat senkronizasyonu yapmaz.
-- Yılbaşı koleksiyonu geçince ana görsel ve sezon önceliğini değiştirin.
-- Yeni dalı yayına almadan önce GitHub Pages kaynak dalını doğrulayın. Tasarım dalını canlı dal ile birleştirmeden karşılaştırın. Alan adı ayarlarını değiştirmeyin.
+## Kataloğu güncelleme
+- Önce Shopier ilanını güncelleyin, sonra `scripts/catalog.json` içindeki fiyat kopyasını ve ürün kodunu eşitleyin. Satışa açık bir tasarımın sayısal Shopier ilan kimliği vardır. Fiyatlar vitrinde referanstır; Shopier sayfası güncel kaynaktır. Otomatik stok ve fiyat senkronizasyonu yoktur.
+- `scripts/media.json` her ürüne en az iki farklı görsel bağlar. Öncelik üretici lisanslı görsellere ve eski sitedeki fotoğraflara verildi. İkinci perspektif olmayan ürünlerde ayrı bilgi görseli kullanıldı.
+- `python scripts/build.py` komutuyla ana sayfa, ürün detayları ve sitemap oluşturulur.
+- Önizlemek için `python -m http.server 8765` çalıştırın ve `http://localhost:8765/` adresini açın.
+- Sezon bitince vitrin sırası ve yılbaşı ana görseli güncellenebilir. Alan adı ayarlarını değiştirmeyin. Üretim yayını yalnızca `main` dalından çalışır.

@@ -14,10 +14,10 @@ if (area) {
     const query = normalize(search.value).split(/\s+/).filter(Boolean);
     const order = sorter.value;
     const sorted = [...cards];
-    if (order === 'asc' || order === 'desc') sorted.sort((a,b) => (Number(a.dataset.price)-Number(b.dataset.price))*(order==='asc'?1:-1));
+    if (order === 'asc' || order === 'desc') sorted.sort((a,b) => Number(!a.dataset.price)-Number(!b.dataset.price) || (Number(a.dataset.price || 0)-Number(b.dataset.price || 0))*(order==='asc'?1:-1));
     let found = 0;
     for (const card of sorted) {
-      const hit = (current === 'Tümü' || card.dataset.category === current) && query.every(term => normalize(card.textContent).includes(term));
+      const hit = (current === 'Tümü' || card.dataset.category === current || (current === 'Kişiye Özel' && card.dataset.personal === '1')) && query.every(term => normalize(card.textContent + ' ' + card.dataset.search).includes(term));
       card.hidden = !hit;
       if (hit) found++;
       list.append(card);
@@ -37,5 +37,8 @@ if (area) {
   search.addEventListener('input', render);
   sorter.addEventListener('change', render);
   toolbar.hidden = count.hidden = false;
+  function seasonFromHash() { if (location.hash === '#yilbasi') category('Yılbaşı'); }
+  window.addEventListener('hashchange',seasonFromHash);
   render();
+  seasonFromHash();
 }
