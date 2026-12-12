@@ -1,452 +1,92 @@
-
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LayerCat3D - 3D baskı ürünleri. Anahtarlıklar, çerçeveler ve ev dekorasyon ürünleri.">
-  <meta name="keywords" content="3D baskı, anahtarlık, çerçeve, dekorasyon, LayerCat3D">
-  <meta name="author" content="LayerCat3D">
-  
-  <!-- Open Graph / Social Media -->
-  <meta property="og:title" content="LayerCat3D - Printing Purr-Fection">
-  <meta property="og:description" content="3D baskı ürünleri - Anahtarlıklar, çerçeveler ve ev dekorasyon">
-  <meta property="og:type" content="website">
-  
-  <title>LayerCat3D - Printing Purr-Fection | 3D Baskı Ürünleri</title>
-  
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
-</head>
-
-<body class="dark">
-  <!-- Skip to main content for accessibility -->
-  <a href="#main-content" class="skip-link">Ana içeriğe geç</a>
-
-  <header class="header" role="banner">
-    <div class="logo" role="button" tabindex="0" aria-label="Ana sayfaya dön">
-      <img src="images/logo.jpg" alt="LayerCat3D Logo">
-      <div class="logo-text">
-        <h1>LayerCat3D</h1>
-        <span>Printing Purr-Fection</span>
-      </div>
-    </div>
-
-    <nav role="navigation" aria-label="Ana menü">
-      <div class="dropdown">
-        <button 
-          id="productsMenuBtn"
-          aria-haspopup="true" 
-          aria-expanded="false"
-          aria-controls="productDropdown"
-          class="nav-button">
-          Ürünler 
-          <span aria-hidden="true">▾</span>
-        </button>
-        <div id="productDropdown" class="dropdown-menu" role="menu">
-          <button role="menuitem" data-category="all">Tüm Ürünler</button>
-          <button role="menuitem" data-category="anahtarlik">Anahtarlıklar</button>
-          <button role="menuitem" data-category="cerceve">Çerçeveler</button>
-          <button role="menuitem" data-category="ev">Ev-Dekorasyon</button>
-        </div>
-      </div>
-      <button 
-        id="favoritesToggle"
-        class="nav-button" 
-        aria-label="Favoriler">
-        <span aria-hidden="true">❤️</span>
-        <span id="favoritesCount" class="favorites-count">0</span>
-      </button>
-      <button 
-        id="themeToggle"
-        class="nav-button" 
-        aria-label="Tema değiştir">
-        <span class="theme-icon" aria-hidden="true">🌙</span>
-      </button>
-      <button 
-        id="cartToggle"
-        class="cart-btn nav-button" 
-        aria-label="Sepeti aç">
-        <span aria-hidden="true">🛒</span>
-        <span id="cartCount" class="cart-count">0</span>
-      </button>
-    </nav>
-  </header>
-
-  <!-- SEARCH BAR -->
-  <div class="search-container">
-    <div class="search-bar">
-      <input 
-        type="text" 
-        id="searchInput" 
-        placeholder="Ürün ara... (örn: LC101, dino, anahtarlık)"
-        aria-label="Ürün ara">
-      <button id="clearSearch" aria-label="Aramayı temizle" style="display: none;">✕</button>
-    </div>
-    <div class="filter-bar">
-      <select id="categoryFilter" aria-label="Kategori filtrele">
-        <option value="all">Tüm Kategoriler</option>
-        <option value="anahtarlik">Anahtarlıklar</option>
-        <option value="cerceve">Çerçeveler</option>
-        <option value="ev">Ev-Dekorasyon</option>
-      </select>
-      <select id="sortFilter" aria-label="Sırala">
-        <option value="default">Varsayılan Sıralama</option>
-        <option value="price-low">Fiyat: Düşükten Yükseğe</option>
-        <option value="price-high">Fiyat: Yüksekten Düşüğe</option>
-        <option value="rating">En Yüksek Puan</option>
-        <option value="popular">En Popüler</option>
-      </select>
-    </div>
-    <div id="searchResults" class="search-results"></div>
-  </div>
-
-  <main id="main-content" role="main">
-    <!-- CUSTOMER TESTIMONIALS -->
-      <!-- CUSTOMER TESTIMONIALS -->
-    <section class="testimonials-section">
-      <h2>Müşterilerimiz Ne Diyor?</h2>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"Harika kalitede ürünler! Dans eden dino anahtarlığı çok sevimli, herkese hediye aldım."</p>
-          <div class="testimonial-author">
-            <strong>Ayşe K.</strong>
-            <span>Anahtarlık Alıcısı</span>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"kulaklıklı dinozor çok sevimli. çok beğendim."</p>
-          <div class="testimonial-author">
-            <strong>Ecem U.</strong>
-            <span>Anahtarlık Alıcısı</span>
-        </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"Çerçeveler çok şık, dolabımdaki diğer magnetlerin yanına mükemmel uydu. Hızlı teslimat ve güler yüzlü hizmet!"</p>
-          <div class="testimonial-author">
-            <strong>Çiğdem Y.</strong>
-            <span>Çerçeve Alıcısı</span>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"Vazo aldım. Fiyatına göre güzel bir ürün. Teşekkürler"</p>
-          <div class="testimonial-author">
-            <strong>Zeynep A.</strong>
-            <span>Dekorasyon Alıcısı</span>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"kalpli anahtarlığı oğluma aldım çok beğendi. clicker sesi güzel ve eğlenceli."</p>
-          <div class="testimonial-author">
-            <strong>Zehra H.</strong>
-            <span>Anahtarlık Alıcısı</span>
-          </div>
-      </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"Tütsülük inanılmaz tatlı. Malzeme kalitesi de beklediğimden iyi çıktı."</p>
-          <div class="testimonial-author">
-            <strong>Gizem D.</strong>
-            <span>Dekorasyon Alıcısı</span>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"Arkadaşlarıma hediye olarak aldım. resim içine tam oturuyor. magnetler güçlü."</p>
-          <div class="testimonial-author">
-            <strong>Selin K.</strong>
-            <span>Çerçeve Alıcısı</span>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"Kız arkadaşıma sürpriz yapmak için aldım. satıcı çok yarımcı oldu. üzerine isim de yazdırdım. memnun kaldım."</p>
-          <div class="testimonial-author">
-            <strong>Sercan K.</strong>
-            <span>Çerçeve Alıcısı</span>
-          </div>
-        </div>
-    </section>
-
-
-    <!-- ANAHTARLIKLAR -->
-    <section id="cat-anahtarlik" class="category" aria-labelledby="keys-heading">
-      <h2 id="keys-heading" class="category-heading" data-category="anahtarlik" data-grid="keysGrid" tabindex="0" role="button" aria-expanded="false" title="Tıklayın: tüm ürünleri listele / yatay kaydır">Anahtarlıklar <span class="category-toggle-icon">⊞</span></h2>
-      <div class="scroll-container">
-        <button 
-          class="scroll-btn left" 
-          data-grid="keysGrid"
-          data-direction="left"
-          aria-label="Sola kaydır">
-          <span aria-hidden="true">◀</span>
-        </button>
-        <div class="product-scroll" id="keysGrid" role="list"></div>
-        <button 
-          class="scroll-btn right" 
-          data-grid="keysGrid"
-          data-direction="right"
-          aria-label="Sağa kaydır">
-          <span aria-hidden="true">▶</span>
-        </button>
-        <div class="scroll-hint" aria-hidden="true">Kaydır →</div>
-      </div>
-    </section>
-
-    <!-- ÇERÇEVELER -->
-    <section id="cat-cerceve" class="category" aria-labelledby="frames-heading">
-      <h2 id="frames-heading" class="category-heading" data-category="cerceve" data-grid="framesGrid" tabindex="0" role="button" aria-expanded="false" title="Tıklayın: tüm ürünleri listele / yatay kaydır">Çerçeveler <span class="category-toggle-icon">⊞</span></h2>
-      <div class="scroll-container">
-        <button 
-          class="scroll-btn left" 
-          data-grid="framesGrid"
-          data-direction="left"
-          aria-label="Sola kaydır">
-          <span aria-hidden="true">◀</span>
-        </button>
-        <div class="product-scroll" id="framesGrid" role="list"></div>
-        <button 
-          class="scroll-btn right" 
-          data-grid="framesGrid"
-          data-direction="right"
-          aria-label="Sağa kaydır">
-          <span aria-hidden="true">▶</span>
-        </button>
-        <div class="scroll-hint" aria-hidden="true">Kaydır →</div>
-      </div>
-    </section>
-
-    <!-- EV-DEKORASYON -->
-    <section id="cat-ev" class="category" aria-labelledby="decor-heading">
-      <h2 id="decor-heading" class="category-heading" data-category="ev" data-grid="decorGrid" tabindex="0" role="button" aria-expanded="false" title="Tıklayın: tüm ürünleri listele / yatay kaydır">Ev-Dekorasyon <span class="category-toggle-icon">⊞</span></h2>
-      <div class="scroll-container">
-        <button 
-          class="scroll-btn left" 
-          data-grid="decorGrid"
-          data-direction="left"
-          aria-label="Sola kaydır">
-          <span aria-hidden="true">◀</span>
-        </button>
-        <div class="product-scroll" id="decorGrid" role="list"></div>
-        <button 
-          class="scroll-btn right" 
-          data-grid="decorGrid"
-          data-direction="right"
-          aria-label="Sağa kaydır">
-          <span aria-hidden="true">▶</span>
-        </button>
-        <div class="scroll-hint" aria-hidden="true">Kaydır →</div>
-      </div>
-    </section>
-  </main>
-
-  <!-- PRODUCT MODAL -->
-  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <button class="close" id="closeModal" aria-label="Kapat">
-        <span aria-hidden="true">✕</span>
-      </button>
-      
-      <div class="modal-image-container">
-        <img id="modalImg" alt="" loading="lazy">
-        <div class="gallery-controls">
-          <button id="prevImageBtn" aria-label="Önceki resim">
-            <span aria-hidden="true">◀</span>
-          </button>
-          <button id="nextImageBtn" aria-label="Sonraki resim">
-            <span aria-hidden="true">▶</span>
-          </button>
-        </div>
-      </div>
-      
-      <div class="modal-header">
-        <h3 id="modalTitle"></h3>
-        <button id="favoriteBtn" class="favorite-btn" aria-label="Favorilere ekle">
-          <span class="heart-icon">🤍</span>
-        </button>
-      </div>
-      
-      <div class="modal-rating">
-        <div class="stars" id="modalStars"></div>
-        <span id="modalRatingText"></span>
-      </div>
-      
-      <p id="modalDesc"></p>
-      
-      <div class="modal-price">
-        <span class="price-label">Fiyat:</span>
-        <span id="modalPrice" class="price"></span>
-      </div>
-      
-      <div class="form-group">
-        <label for="modalVar">Varyasyon:</label>
-        <select id="modalVar" aria-label="Varyasyon seçin"></select>
-      </div>
-      
-      <div class="qty" role="group" aria-label="Miktar seçimi">
-        <button id="decreaseQty" aria-label="Miktarı azalt">
-          <span aria-hidden="true">−</span>
-        </button>
-        <span id="modalQty" aria-live="polite">1</span>
-        <button id="increaseQty" aria-label="Miktarı artır">
-          <span aria-hidden="true">+</span>
-        </button>
-      </div>
-      
-      <button class="add-cart" id="addToCartBtn">Sepete Ekle</button>
-      
-      <!-- Social Share -->
-      <div class="social-share">
-        <button id="shareInstagram" class="share-btn instagram" aria-label="Instagram'da paylaş">
-          <span aria-hidden="true">📷</span> Instagram'da Paylaş
-        </button>
-        <button id="shareWhatsApp" class="share-btn whatsapp" aria-label="WhatsApp'ta paylaş">
-          <span aria-hidden="true">💬</span> WhatsApp
-        </button>
-      </div>
-      
-      <!-- Related Products -->
-      <div class="related-products">
-        <h4>Bunlar da İlginizi Çekebilir</h4>
-        <div id="relatedProductsGrid" class="related-grid"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CART DRAWER -->
-  <div id="cartDrawer" class="cart-drawer" role="complementary" aria-label="Alışveriş sepeti">
-    <div class="cart-header">
-      <h3>Sepet</h3>
-      <button id="closeCart" aria-label="Sepeti kapat">
-        <span aria-hidden="true">✕</span>
-      </button>
-    </div>
-    <div id="cartItems" role="list"></div>
-    <div class="cart-empty" id="cartEmpty" style="display: none;">
-      <p>Sepetiniz boş</p>
-    </div>
-    <div class="cart-summary" id="cartSummary" style="display: none;">
-      <div class="summary-row">
-        <span>Ara Toplam:</span>
-        <span id="cartSubtotal">0 ₺</span>
-      </div>
-      <div class="summary-row">
-        <span>Kargo:</span>
-        <span id="cartShipping">Ücretsiz</span>
-      </div>
-      <div class="summary-row total">
-        <span>Toplam:</span>
-        <span id="cartTotal">0 ₺</span>
-      </div>
-    </div>
-    <button class="whatsapp" id="sendWhatsAppBtn">
-      <span aria-hidden="true">📱</span> WhatsApp ile Sipariş
-    </button>
-  </div>
-
-  <!-- FAVORITES DRAWER -->
-  <div id="favoritesDrawer" class="favorites-drawer" role="complementary" aria-label="Favoriler">
-    <div class="cart-header">
-      <h3>Favorilerim</h3>
-      <button id="closeFavorites" aria-label="Favorileri kapat">
-        <span aria-hidden="true">✕</span>
-      </button>
-    </div>
-    <div id="favoritesItems" role="list"></div>
-    <div class="cart-empty" id="favoritesEmpty" style="display: none;">
-      <p>Favori ürününüz yok</p>
-    </div>
-  </div>
-
-  <!-- Loading indicator -->
-  <div id="loadingIndicator" class="loading" style="display: none;" aria-live="polite">
-    <span>Yükleniyor...</span>
-  </div>
-
-  <!-- BACK TO TOP BUTTON -->
-  <button id="backToTop" class="back-to-top" aria-label="Yukarı çık" style="display:none;">▲</button>
-
-  <!-- ADMIN PANEL -->
-  <div id="adminPanel" class="admin-panel" style="display:none;" role="dialog" aria-modal="true" aria-label="Admin Paneli">
-    <div class="admin-content">
-      <div class="admin-header">
-        <h2>📊 Admin Paneli</h2>
-        <button id="closeAdmin" aria-label="Kapat">✕</button>
-      </div>
-      <div class="admin-body">
-        <div class="admin-stats-grid">
-          <div class="admin-stat-card">
-            <div class="admin-stat-icon">👁️</div>
-            <div class="admin-stat-value" id="adminTotalVisits">0</div>
-            <div class="admin-stat-label">Toplam Ziyaret</div>
-          </div>
-          <div class="admin-stat-card">
-            <div class="admin-stat-icon">📅</div>
-            <div class="admin-stat-value" id="adminTodayVisits">0</div>
-            <div class="admin-stat-label">Bugün</div>
-          </div>
-          <div class="admin-stat-card">
-            <div class="admin-stat-icon">🛒</div>
-            <div class="admin-stat-value" id="adminCartOpens">0</div>
-            <div class="admin-stat-label">Sepet Açılmaları</div>
-          </div>
-          <div class="admin-stat-card">
-            <div class="admin-stat-icon">🔍</div>
-            <div class="admin-stat-value" id="adminProductViews">0</div>
-            <div class="admin-stat-label">Ürün Görüntüleme</div>
-          </div>
-          <div class="admin-stat-card">
-            <div class="admin-stat-icon">❤️</div>
-            <div class="admin-stat-value" id="adminFavAdds">0</div>
-            <div class="admin-stat-label">Favoriye Ekleme</div>
-          </div>
-          <div class="admin-stat-card">
-            <div class="admin-stat-icon">📱</div>
-            <div class="admin-stat-value" id="adminWhatsappClicks">0</div>
-            <div class="admin-stat-label">WhatsApp Tıklama</div>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <h3>📦 En Çok Görüntülenen Ürünler</h3>
-          <div id="adminTopProducts" class="admin-top-list"></div>
-        </div>
-
-        <div class="admin-section">
-          <h3>🕒 Son Ziyaretler</h3>
-          <div id="adminRecentVisits" class="admin-visits-list"></div>
-        </div>
-
-        <div class="admin-section admin-actions">
-          <button id="adminClearData" class="admin-danger-btn">🗑️ İstatistikleri Sıfırla</button>
-          <button id="adminExport" class="admin-export-btn">📥 Dışa Aktar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- Admin trigger (gizli - logo'ya 5x tıklayınca açılır) -->
-  <div id="adminLoginModal" class="admin-login-modal" style="display:none;">
-    <div class="admin-login-content">
-      <h3>🔐 Admin Girişi</h3>
-      <input type="password" id="adminPasswordInput" placeholder="Şifre giriniz..." autocomplete="off">
-      <div class="admin-login-buttons">
-        <button id="adminLoginBtn">Giriş</button>
-        <button id="adminLoginCancel">İptal</button>
-      </div>
-      <p id="adminLoginError" style="color:var(--error);display:none;">Hatalı şifre!</p>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
-
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LayerCat3D | Kişiye Özel 3D Baskı Hediyeler</title><meta name="description" content="İsimli yılbaşı süsleri, kişiye özel hediyeler ve masa aksesuarları. Sipariş üzerine 3D baskı, Shopier üzerinden alışveriş.">
+<link rel="canonical" href="https://layercat3d.store/"><link rel="icon" href="images/logo.jpg" type="image/jpeg">
+<meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="LayerCat3D"><meta property="og:type" content="website">
+<meta property="og:title" content="LayerCat3D | Kişiye Özel 3D Baskı Hediyeler"><meta property="og:description" content="İsimli yılbaşı süsleri, kişiye özel hediyeler ve masa aksesuarları. Sipariş üzerine 3D baskı, Shopier üzerinden alışveriş.">
+<meta property="og:url" content="https://layercat3d.store/"><meta property="og:image" content="https://layercat3d.store/images/vitrin/orn.webp">
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head><body><a class="skip" href="#icerik">Ana içeriğe geç</a>
+<header class="site-header">
+ <div class="wrap header-row">
+  <a class="brand" href="index.html" aria-label="LayerCat3D ana sayfa"><img src="images/logo.jpg" width="46" height="46" alt=""><span>LayerCat<span class="brand-3d">3D</span><small>3D BASKI ATÖLYESİ</small></span></a>
+  <nav aria-label="Ana menü"><a href="index.html#koleksiyon">Ürünler</a><a href="index.html#nasil">Nasıl sipariş verilir?</a></nav>
+  <a class="head-link" href="https://www.shopier.com/LayerCat">Shopier mağazası <span aria-hidden="true">↗</span></a>
+ </div>
+</header><main id="icerik">
+<section class="hero wrap" aria-labelledby="hero-title">
+ <div class="hero-copy">
+  <p class="eyebrow"><span></span>SİPARİŞ ÜZERİNE 3D BASKI</p>
+  <h1 id="hero-title">Küçük parçalar,<br><em>kişisel hediyeler.</em></h1>
+  <p class="hero-sub">İsimli yılbaşı süsleri, eğlenceli masa aksesuarları ve günlük hayata renk katan 3D baskı ürünleri.</p>
+  <div class="hero-actions"><a class="button primary" href="#koleksiyon" data-open-category="Yılbaşı">Yılbaşı koleksiyonunu gör <span aria-hidden="true">↘</span></a><a class="button secondary" href="#koleksiyon" data-open-category="Tümü">Tüm ürünler</a></div>
+ </div>
+ <a class="hero-art" href="urun/geyik-yilbasi-susu/" aria-label="İsimli geyik yılbaşı süsünü incele">
+  <img src="images/vitrin/orn.webp" alt="Üzerinde örnek harf bulunan geyik biçimli yılbaşı ağaç süsü" width="700" height="875" fetchpriority="high">
+  <span class="hero-chip">YILBAŞI KOLEKSİYONU</span><span class="hero-arrow" aria-hidden="true">↗</span>
+ </a>
+</section>
+<div class="trust"><div class="wrap trust-row"><span><b>01</b> Siparişe göre üretim</span><span><b>02</b> Seçili ürünlerde kişiselleştirme</span><span><b>03</b> Shopier üzerinden ödeme</span></div></div>
+<section id="koleksiyon" class="wrap catalog" aria-labelledby="catalog-title">
+ <div class="section-head"><div><p class="eyebrow">LAYERCAT KOLEKSİYONU</p><h2 id="catalog-title">Ürünleri keşfet.</h2></div><p>Fiyatlar ürün bedelidir. Güncel fiyat, stok ve kargo bilgisi Shopier’de görünür.</p></div>
+ <div class="filters" hidden><div class="filter-categories" role="group" aria-label="Kategoriler">
+  <button type="button" aria-pressed="true" data-category="Tümü">Tümü</button><button type="button" aria-pressed="false" data-category="Yılbaşı">Yılbaşı</button><button type="button" aria-pressed="false" data-category="Masa & Ev">Masa &amp; Ev</button><button type="button" aria-pressed="false" data-category="Kişiye Özel">Kişiye Özel</button><button type="button" aria-pressed="false" data-category="Oyun">Oyun</button>
+ </div><div class="filter-fields"><label><span class="visually-hidden">Ürün ara</span><input type="search" id="urun-ara" placeholder="Ürün ara…"></label><label><span class="visually-hidden">Fiyata göre sırala</span><select id="sirala"><option value="default">Öne çıkanlar</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option></select></label></div></div>
+ <p class="results" id="sonuc" aria-live="polite" hidden></p><div class="cards"><article class="card" data-category="Yılbaşı" data-price="149">
+ <a class="card-image" href="urun/geyik-yilbasi-susu/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/orn.webp" alt="İsimli geyik ağaç süsü" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Yılbaşı</p><h3><a href="urun/geyik-yilbasi-susu/">İsimli geyik ağaç süsü</a></h3>
+ <p class="card-intro">Ağacına ya da hediye paketine küçük bir imza.</p><div class="card-bottom"><span class="price">149 TL</span><a aria-label="İsimli geyik ağaç süsü: ürünü incele" href="urun/geyik-yilbasi-susu/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Yılbaşı" data-price="379">
+ <a class="card-image" href="urun/yilbasi-aile-seti/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/orn.webp" alt="İsimli üçlü aile seti" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Yılbaşı</p><h3><a href="urun/yilbasi-aile-seti/">İsimli üçlü aile seti</a></h3>
+ <p class="card-intro">Aynı ağaçta üç farklı isim.</p><div class="card-bottom"><span class="price">379 TL</span><a aria-label="İsimli üçlü aile seti: ürünü incele" href="urun/yilbasi-aile-seti/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Yılbaşı" data-price="249">
+ <a class="card-image" href="urun/cam-agaci-mini-tepsi/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/tray.webp" alt="Çam ağacı mini tepsisi" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Yılbaşı</p><h3><a href="urun/cam-agaci-mini-tepsi/">Çam ağacı mini tepsisi</a></h3>
+ <p class="card-intro">Takı ve anahtarlar için küçük bir yılbaşı köşesi.</p><div class="card-bottom"><span class="price">249 TL</span><a aria-label="Çam ağacı mini tepsisi: ürünü incele" href="urun/cam-agaci-mini-tepsi/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Masa &amp; Ev" data-price="229">
+ <a class="card-image" href="urun/organik-telefon-standi/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/organic.webp" alt="Organik telefon standı" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Masa &amp; Ev</p><h3><a href="urun/organik-telefon-standi/">Organik telefon standı</a></h3>
+ <p class="card-intro">Telefonuna masada belirli bir yer aç.</p><div class="card-bottom"><span class="price">229 TL</span><a aria-label="Organik telefon standı: ürünü incele" href="urun/organik-telefon-standi/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Masa &amp; Ev" data-price="329">
+ <a class="card-image" href="urun/kedi-sukulent-saksisi/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/cat.webp" alt="Kedi figürlü mini saksı" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Masa &amp; Ev</p><h3><a href="urun/kedi-sukulent-saksisi/">Kedi figürlü mini saksı</a></h3>
+ <p class="card-intro">Masanın en sevimli bitki köşesi.</p><div class="card-bottom"><span class="price">329 TL</span><a aria-label="Kedi figürlü mini saksı: ürünü incele" href="urun/kedi-sukulent-saksisi/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Masa &amp; Ev" data-price="349">
+ <a class="card-image" href="urun/kitap-okuma-standi/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/book.webp" alt="Masaüstü kitap standı" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Masa &amp; Ev</p><h3><a href="urun/kitap-okuma-standi/">Masaüstü kitap standı</a></h3>
+ <p class="card-intro">Okurken ellerin serbest kalsın.</p><div class="card-bottom"><span class="price">349 TL</span><a aria-label="Masaüstü kitap standı: ürünü incele" href="urun/kitap-okuma-standi/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Kişiye Özel" data-price="269">
+ <a class="card-image" href="urun/harfli-bardak-altligi/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/coaster.webp" alt="Harfli bardak altlığı seti" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Kişiye Özel</p><h3><a href="urun/harfli-bardak-altligi/">Harfli bardak altlığı seti</a></h3>
+ <p class="card-intro">Masada herkesin bardağı belli olsun.</p><div class="card-bottom"><span class="price">269 TL</span><a aria-label="Harfli bardak altlığı seti: ürünü incele" href="urun/harfli-bardak-altligi/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Kişiye Özel" data-price="269">
+ <a class="card-image" href="urun/yazili-paket-klipsi/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/clip.webp" alt="Yazılı paket klipsi seti" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Kişiye Özel</p><h3><a href="urun/yazili-paket-klipsi/">Yazılı paket klipsi seti</a></h3>
+ <p class="card-intro">Kahve, çay ve diğer paketler kolayca ayrılsın.</p><div class="card-bottom"><span class="price">269 TL</span><a aria-label="Yazılı paket klipsi seti: ürünü incele" href="urun/yazili-paket-klipsi/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Masa &amp; Ev" data-price="249">
+ <a class="card-image" href="urun/kedi-patili-taki-kutusu/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/jewelry.webp" alt="Kedi patili mini takı kutusu" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Masa &amp; Ev</p><h3><a href="urun/kedi-patili-taki-kutusu/">Kedi patili mini takı kutusu</a></h3>
+ <p class="card-intro">Küçük takılar için kapaklı bir kutu.</p><div class="card-bottom"><span class="price">249 TL</span><a aria-label="Kedi patili mini takı kutusu: ürünü incele" href="urun/kedi-patili-taki-kutusu/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article><article class="card" data-category="Oyun" data-price="329">
+ <a class="card-image" href="urun/joy-con-pati-aparati/" tabindex="-1" aria-hidden="true"><img src="images/vitrin/paw.webp" alt="Kedi patili Joy-Con aparatı" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">Oyun</p><h3><a href="urun/joy-con-pati-aparati/">Kedi patili Joy-Con aparatı</a></h3>
+ <p class="card-intro">Tek kumandaya pati desenli bir tutuş.</p><div class="card-bottom"><span class="price">329 TL</span><a aria-label="Kedi patili Joy-Con aparatı: ürünü incele" href="urun/joy-con-pati-aparati/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article></div>
+</section>
+<section id="nasil" class="process"><div class="wrap process-grid"><div><p class="eyebrow">NASIL SİPARİŞ VERİLİR?</p><h2>Siparişten baskıya.</h2></div><ol>
+ <li><strong>Ürünü seç.</strong> <span>Ölçü ve içerik için ürün detayına bak.</span></li>
+ <li><strong>Shopier’de tamamla.</strong> <span>Kişiye özel üründe ismi veya metni sipariş alanına yaz.</span></li>
+ <li><strong>Biz hazırlayalım.</strong> <span>Ürün sipariş üzerine basılır ve kargoya verilir.</span></li>
+ </ol></div></section>
+<section id="sss" class="wrap faq"><div><p class="eyebrow">MERAK EDİLENLER</p><h2>Sık sorulanlar.</h2></div><div class="faq-list">
+ <details><summary>Kargo ücreti nerede görünür?</summary><p>Güncel kargo ücreti ve sipariş toplamı Shopier sepetinde görünür. Sipariş üzerine üretim yapılır; yılbaşı ürünleri için 31 Aralık’a teslim garantisi yoktur.</p></details>
+ <details><summary>İsim veya yazı nasıl eklenir?</summary><p>Kişiye özel ürünlerde ismi veya yazıyı Shopier sipariş ekranındaki özelleştirme alanına yazabilirsin. Ürün sayfasında karakter sınırı belirtilir.</p></details>
+ <details><summary>İade veya sipariş desteği için nereye yazabilirim?</summary><p>Sipariş numaranla <a href="https://wa.me/905439287380">bize ulaşabilirsin</a>. Satış ve iade koşullarını Shopier sipariş ekranında inceleyebilirsin.</p></details>
+ <details><summary>Özel ölçü ya da toplu sipariş alıyor musunuz?</summary><p>İstediğin ölçüyü, adedi ve varsa logoyu konuşmak için <a href="https://wa.me/905439287380">WhatsApp’tan yazabilirsin</a>.</p></details>
+</div></section>
+</main><footer id="iletisim" class="site-footer"><div class="wrap footer-grid">
+ <div><a class="footer-brand" href="index.html">LayerCat3D</a><p>Sipariş üzerine 3D baskı.<br>Küçük hediyeler, kullanışlı tasarımlar.</p></div>
+ <div><h2>Alışveriş</h2><a href="index.html#koleksiyon">Ürün kataloğu</a><a href="index.html#sss">Kargo ve iade</a><a href="https://www.shopier.com/LayerCat">Shopier mağazası ↗</a></div>
+ <div><h2>İletişim</h2><a href="https://wa.me/905439287380">Özel / toplu sipariş için WhatsApp ↗</a><a href="https://www.instagram.com/LayerCat3D/">Instagram ↗</a></div>
+</div><div class="wrap footer-bottom"><span>© LayerCat3D</span><span>Printing Purr-Fection</span></div></footer></body></html>

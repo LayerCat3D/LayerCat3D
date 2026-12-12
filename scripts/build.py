@@ -1,0 +1,109 @@
+"""Regenerate the static storefront from the 10 verified LayerCat Shopier listings."""
+from html import escape as e
+from pathlib import Path
+import json
+
+ROOT=Path(__file__).resolve().parent.parent
+products=json.loads((ROOT/'scripts/catalog.json').read_text(encoding='utf-8'))
+SITE='https://layercat3d.store'
+SHOP='https://www.shopier.com/LayerCat'
+CONTACT='https://wa.me/905439287380'
+INSTAGRAM='https://www.instagram.com/LayerCat3D/'
+
+def pack(path, contents):
+    p=ROOT/path
+    p.parent.mkdir(parents=True,exist_ok=True)
+    p.write_text(contents,encoding='utf-8')
+
+def nav(base):
+    return f'''<a class="skip" href="#icerik">Ana içeriğe geç</a>
+<header class="site-header">
+ <div class="wrap header-row">
+  <a class="brand" href="{base}index.html" aria-label="LayerCat3D ana sayfa"><img src="{base}images/logo.jpg" width="46" height="46" alt=""><span>LayerCat<span class="brand-3d">3D</span><small>3D BASKI ATÖLYESİ</small></span></a>
+  <nav aria-label="Ana menü"><a href="{base}index.html#koleksiyon">Ürünler</a><a href="{base}index.html#nasil">Nasıl sipariş verilir?</a></nav>
+  <a class="head-link" href="{SHOP}">Shopier mağazası <span aria-hidden="true">↗</span></a>
+ </div>
+</header>'''
+
+def footer(base):
+    return f'''<footer id="iletisim" class="site-footer"><div class="wrap footer-grid">
+ <div><a class="footer-brand" href="{base}index.html">LayerCat3D</a><p>Sipariş üzerine 3D baskı.<br>Küçük hediyeler, kullanışlı tasarımlar.</p></div>
+ <div><h2>Alışveriş</h2><a href="{base}index.html#koleksiyon">Ürün kataloğu</a><a href="{base}index.html#sss">Kargo ve iade</a><a href="{SHOP}">Shopier mağazası ↗</a></div>
+ <div><h2>İletişim</h2><a href="{CONTACT}">Özel / toplu sipariş için WhatsApp ↗</a><a href="{INSTAGRAM}">Instagram ↗</a></div>
+</div><div class="wrap footer-bottom"><span>© LayerCat3D</span><span>Printing Purr-Fection</span></div></footer>'''
+
+def page(base,title,desc,path,image,content,kind='website',script=False):
+    return f'''<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{path}"><link rel="icon" href="{base}images/logo.jpg" type="image/jpeg">
+<meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="LayerCat3D"><meta property="og:type" content="{kind}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/images/vitrin/{image}.webp">
+<link rel="stylesheet" href="{base}style.css">{f'<script src="{base}script.js" defer></script>' if script else ''}
+</head><body>{nav(base)}{content}{footer(base)}</body></html>'''
+
+def card(p,base=''):
+    slug,title,category,img,price,_,intro,_,_=p
+    return f'''<article class="card" data-category="{e(category)}" data-price="{price}">
+ <a class="card-image" href="{base}urun/{slug}/" tabindex="-1" aria-hidden="true"><img src="{base}images/vitrin/{img}.webp" alt="{e(title)}" loading="lazy" width="700" height="875"></a>
+ <div class="card-body"><p class="card-kicker">{e(category)}</p><h3><a href="{base}urun/{slug}/">{e(title)}</a></h3>
+ <p class="card-intro">{e(intro)}</p><div class="card-bottom"><span class="price">{price} TL</span><a aria-label="{e(title)}: ürünü incele" href="{base}urun/{slug}/">İncele <span aria-hidden="true">↗</span></a></div></div>
+</article>'''
+
+home=f'''<main id="icerik">
+<section class="hero wrap" aria-labelledby="hero-title">
+ <div class="hero-copy">
+  <p class="eyebrow"><span></span>SİPARİŞ ÜZERİNE 3D BASKI</p>
+  <h1 id="hero-title">Küçük parçalar,<br><em>kişisel hediyeler.</em></h1>
+  <p class="hero-sub">İsimli yılbaşı süsleri, eğlenceli masa aksesuarları ve günlük hayata renk katan 3D baskı ürünleri.</p>
+  <div class="hero-actions"><a class="button primary" href="#koleksiyon" data-open-category="Yılbaşı">Yılbaşı koleksiyonunu gör <span aria-hidden="true">↘</span></a><a class="button secondary" href="#koleksiyon" data-open-category="Tümü">Tüm ürünler</a></div>
+ </div>
+ <a class="hero-art" href="urun/geyik-yilbasi-susu/" aria-label="İsimli geyik yılbaşı süsünü incele">
+  <img src="images/vitrin/orn.webp" alt="Üzerinde örnek harf bulunan geyik biçimli yılbaşı ağaç süsü" width="700" height="875" fetchpriority="high">
+  <span class="hero-chip">YILBAŞI KOLEKSİYONU</span><span class="hero-arrow" aria-hidden="true">↗</span>
+ </a>
+</section>
+<div class="trust"><div class="wrap trust-row"><span><b>01</b> Siparişe göre üretim</span><span><b>02</b> Seçili ürünlerde kişiselleştirme</span><span><b>03</b> Shopier üzerinden ödeme</span></div></div>
+<section id="koleksiyon" class="wrap catalog" aria-labelledby="catalog-title">
+ <div class="section-head"><div><p class="eyebrow">LAYERCAT KOLEKSİYONU</p><h2 id="catalog-title">Ürünleri keşfet.</h2></div><p>Fiyatlar ürün bedelidir. Güncel fiyat, stok ve kargo bilgisi Shopier’de görünür.</p></div>
+ <div class="filters" hidden><div class="filter-categories" role="group" aria-label="Kategoriler">
+  <button type="button" aria-pressed="true" data-category="Tümü">Tümü</button><button type="button" aria-pressed="false" data-category="Yılbaşı">Yılbaşı</button><button type="button" aria-pressed="false" data-category="Masa & Ev">Masa &amp; Ev</button><button type="button" aria-pressed="false" data-category="Kişiye Özel">Kişiye Özel</button><button type="button" aria-pressed="false" data-category="Oyun">Oyun</button>
+ </div><div class="filter-fields"><label><span class="visually-hidden">Ürün ara</span><input type="search" id="urun-ara" placeholder="Ürün ara…"></label><label><span class="visually-hidden">Fiyata göre sırala</span><select id="sirala"><option value="default">Öne çıkanlar</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option></select></label></div></div>
+ <p class="results" id="sonuc" aria-live="polite" hidden></p><div class="cards">{''.join(card(p) for p in products)}</div>
+</section>
+<section id="nasil" class="process"><div class="wrap process-grid"><div><p class="eyebrow">NASIL SİPARİŞ VERİLİR?</p><h2>Siparişten baskıya.</h2></div><ol>
+ <li><strong>Ürünü seç.</strong> <span>Ölçü ve içerik için ürün detayına bak.</span></li>
+ <li><strong>Shopier’de tamamla.</strong> <span>Kişiye özel üründe ismi veya metni sipariş alanına yaz.</span></li>
+ <li><strong>Biz hazırlayalım.</strong> <span>Ürün sipariş üzerine basılır ve kargoya verilir.</span></li>
+ </ol></div></section>
+<section id="sss" class="wrap faq"><div><p class="eyebrow">MERAK EDİLENLER</p><h2>Sık sorulanlar.</h2></div><div class="faq-list">
+ <details><summary>Kargo ücreti nerede görünür?</summary><p>Güncel kargo ücreti ve sipariş toplamı Shopier sepetinde görünür. Sipariş üzerine üretim yapılır; yılbaşı ürünleri için 31 Aralık’a teslim garantisi yoktur.</p></details>
+ <details><summary>İsim veya yazı nasıl eklenir?</summary><p>Kişiye özel ürünlerde ismi veya yazıyı Shopier sipariş ekranındaki özelleştirme alanına yazabilirsin. Ürün sayfasında karakter sınırı belirtilir.</p></details>
+ <details><summary>İade veya sipariş desteği için nereye yazabilirim?</summary><p>Sipariş numaranla <a href="{CONTACT}">bize ulaşabilirsin</a>. Satış ve iade koşullarını Shopier sipariş ekranında inceleyebilirsin.</p></details>
+ <details><summary>Özel ölçü ya da toplu sipariş alıyor musunuz?</summary><p>İstediğin ölçüyü, adedi ve varsa logoyu konuşmak için <a href="{CONTACT}">WhatsApp’tan yazabilirsin</a>.</p></details>
+</div></section>
+</main>'''
+pack('index.html',page('', 'LayerCat3D | Kişiye Özel 3D Baskı Hediyeler', 'İsimli yılbaşı süsleri, kişiye özel hediyeler ve masa aksesuarları. Sipariş üzerine 3D baskı, Shopier üzerinden alışveriş.', '/', 'orn', home,script=True))
+
+for product in products:
+    slug,title,cat,img,price,pid,intro,desc,units=product
+    path=f'/urun/{slug}/'
+    buy=f'{SHOP}/{pid}'
+    related=[p for p in products if p[0]!=slug and p[2]==cat][:2]
+    if not related:
+        related=products[3:5]
+    deadline='<p class="small-note">31 Aralık’a teslim garantisi yoktur.</p>' if cat=='Yılbaşı' else ''
+    data={'@context':'https://schema.org','@type':'Product','name':title,'description':desc,'image':f'{SITE}/images/vitrin/{img}.webp','url':f'{SITE}{path}','brand':{'@type':'Brand','name':'LayerCat3D'}}
+    part=f'''<main id="icerik" class="wrap detail">
+ <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../../index.html#koleksiyon">← Ürünler</a><span aria-hidden="true">/</span><span>{e(cat)}</span></nav>
+ <div class="product-grid"><figure class="product-picture"><img src="../../images/vitrin/{img}.webp" alt="{e(title)}" width="700" height="875" fetchpriority="high"><figcaption>Tasarım görseli. Renk tonu ve baskı dokusu değişebilir.</figcaption></figure>
+ <section class="product-copy"><p class="eyebrow">{e(cat.upper())}</p><h1>{e(title)}</h1><p class="detail-intro">{e(intro)}</p><p class="detail-price">{price} TL</p>
+ <a class="button primary buy" href="{buy}">Shopier’de satın al <span aria-hidden="true">↗</span></a><p class="small-note">Güncel fiyat, stok ve kargo Shopier’de.</p>{deadline}
+ <div class="product-notes"><h2>Ürün bilgisi</h2><p>{e(desc)}</p><dl><div><dt>Paket içeriği</dt><dd>{e(units)}</dd></div><div><dt>Üretim</dt><dd>Sipariş üzerine fiziksel 3D baskı</dd></div></dl></div>
+ </section></div>
+ <section class="related"><h2>Bunlara da göz at.</h2><div class="cards">{''.join(card(p,'../../') for p in related)}</div></section>
+ <script type="application/ld+json">{json.dumps(data,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
+</main>'''
+    pack(Path(path.strip('/'))/'index.html',page('../../',f'{title} | LayerCat3D',desc,path,img,part,'product'))
+pack('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'  <url><loc>{SITE}{path}</loc></url>' for path in ['/']+[f'/urun/{p[0]}/' for p in products])+'\n</urlset>\n')
