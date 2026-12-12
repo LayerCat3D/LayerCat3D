@@ -95,7 +95,7 @@ for product in products:
     slug,title,cat,img,price,pid,intro,desc,units=product
     path=f'/urun/{slug}/'
     buy=f'{SHOP}/{pid}' if pid else ''
-    shots=''.join(f'<a href="../../{src}" target="_blank" rel="noopener" aria-label="{e(title)} — görsel {i} büyüt"><img src="../../{src}" alt="{e(title)} — görsel {i}" width="700" height="875" {"fetchpriority=high" if i==1 else "loading=lazy"}></a>' for i,src in enumerate(gallery[slug],1))
+    shots=''.join(f'<a href="../../{src}" aria-label="{e(title)} — görsel {i} büyüt"><img src="../../{src}" alt="{e(title)} — görsel {i}" width="700" height="875" {"fetchpriority=high" if i==1 else "loading=lazy"}></a>' for i,src in enumerate(gallery[slug],1))
     buy_html=(f'<p class="detail-price">{price} TL</p><a class="button primary buy" href="{buy}">Shopier’de satın al <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a><p class="small-note">Güncel fiyat, stok ve kargo Shopier’de.</p>' if pid else '<p class="archive-note"><strong>Eski koleksiyon</strong><br>Bu tasarım şu anda satışa açık değil.</p>')
     sku_note=f'<div><dt>Ürün kodu</dt><dd>{slug.upper()}</dd></div>' if slug.startswith('lc') else ''
     related=[p for p in products if p[0]!=slug and p[2]==cat and p[5]][:2]
@@ -111,7 +111,12 @@ for product in products:
  <div class="product-notes"><h2>Ürün bilgisi</h2><p>{e(desc)}</p><dl><div><dt>Paket içeriği</dt><dd>{e(units)}</dd></div><div><dt>Üretim</dt><dd>Sipariş üzerine fiziksel 3D baskı</dd></div>{sku_note}</dl></div>
  </section></div>
  <section class="related"><h2>Bunlara da göz at.</h2><div class="cards">{''.join(card(p,'../../') for p in related)}</div></section>
+ <dialog id="product-image-dialog" class="product-image-dialog" aria-label="Büyük ürün görseli">
+  <div class="product-image-dialog-inner"><form method="dialog"><button autofocus type="submit">Kapat <span aria-hidden="true">×</span></button></form><img alt=""></div>
+ </dialog>
  <script type="application/ld+json">{json.dumps(data,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </main>'''
-    pack(Path(path.strip('/'))/'index.html',page('../../',f'{title} | LayerCat3D',desc,path,gallery[slug][0],part,'product'))
+    detail = page('../../',f'{title} | LayerCat3D',desc,path,gallery[slug][0],part,'product',script=True)
+    detail = detail.replace('"../../style.css"', '"../../style.css?v=2"').replace('"../../script.js"', '"../../script.js?v=2"')
+    pack(Path(path.strip('/'))/'index.html', detail)
 pack('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'  <url><loc>{SITE}{path}</loc></url>' for path in ['/']+[f'/urun/{p[0]}/' for p in products])+'\n</urlset>\n')

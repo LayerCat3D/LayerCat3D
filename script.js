@@ -42,3 +42,28 @@ if (area) {
   render();
   seasonFromHash();
 }
+
+const galleryDialog = document.querySelector('#product-image-dialog');
+if (galleryDialog && typeof galleryDialog.showModal === 'function') {
+  const largeImage = galleryDialog.querySelector('img');
+  let trigger = null;
+  for (const link of document.querySelectorAll('.product-images a')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      trigger = link;
+      largeImage.alt = link.querySelector('img').alt;
+      largeImage.src = link.href;
+      galleryDialog.showModal();
+    });
+  }
+  galleryDialog.addEventListener('click', event => {
+    if (event.target === galleryDialog) galleryDialog.close();
+  });
+  galleryDialog.addEventListener('close', () => {
+    largeImage.removeAttribute('src');
+    if (trigger) trigger.focus({preventScroll: true});
+    trigger = null;
+  });
+}
