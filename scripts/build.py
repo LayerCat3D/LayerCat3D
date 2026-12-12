@@ -21,15 +21,15 @@ def nav(base):
  <div class="wrap header-row">
   <a class="brand" href="{base}index.html" aria-label="LayerCat3D ana sayfa"><img src="{base}images/logo.jpg" width="46" height="46" alt=""><span>LayerCat<span class="brand-3d">3D</span><small>3D BASKI ATÖLYESİ</small></span></a>
   <nav aria-label="Ana menü"><a href="{base}index.html#koleksiyon">Ürünler</a><a href="{base}index.html#nasil">Nasıl sipariş verilir?</a></nav>
-  <a class="head-link" href="{SHOP}">Shopier mağazası <span aria-hidden="true">↗</span></a>
+  <a class="head-link" href="{SHOP}">Shopier mağazası <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a>
  </div>
 </header>'''
 
 def footer(base):
     return f'''<footer id="iletisim" class="site-footer"><div class="wrap footer-grid">
  <div><a class="footer-brand" href="{base}index.html">LayerCat3D</a><p>Sipariş üzerine 3D baskı.<br>Küçük hediyeler, kullanışlı tasarımlar.</p></div>
- <div><h2>Alışveriş</h2><a href="{base}index.html#koleksiyon">Ürün kataloğu</a><a href="{base}index.html#sss">Kargo ve iade</a><a href="{SHOP}">Shopier mağazası ↗</a></div>
- <div><h2>İletişim</h2><a href="{CONTACT}">Özel / toplu sipariş için WhatsApp ↗</a><a href="{INSTAGRAM}">Instagram ↗</a></div>
+ <div><h2>Alışveriş</h2><a href="{base}index.html#koleksiyon">Ürün kataloğu</a><a href="{base}index.html#sss">Kargo ve iade</a><a href="{SHOP}">Shopier mağazası</a></div>
+ <div><h2>İletişim</h2><a href="{CONTACT}">Özel / toplu sipariş için WhatsApp</a><a href="{INSTAGRAM}">Instagram</a></div>
 </div><div class="wrap footer-bottom"><span>© LayerCat3D</span><span>Printing Purr-Fection</span></div></footer>'''
 
 def page(base,title,desc,path,image,content,kind='website',script=False):
@@ -48,7 +48,7 @@ def card(p,base=''):
     return f'''<article class="card" data-category="{e(category)}" data-price="{price}">
  <a class="card-image" href="{base}urun/{slug}/" tabindex="-1" aria-hidden="true"><img src="{base}images/vitrin/{img}.webp" alt="{e(title)}" loading="lazy" width="700" height="875"></a>
  <div class="card-body"><p class="card-kicker">{e(category)}</p><h3><a href="{base}urun/{slug}/">{e(title)}</a></h3>
- <p class="card-intro">{e(intro)}</p><div class="card-bottom"><span class="price">{price} TL</span><a aria-label="{e(title)}: ürünü incele" href="{base}urun/{slug}/">İncele <span aria-hidden="true">↗</span></a></div></div>
+ <p class="card-intro">{e(intro)}</p><div class="card-bottom"><span class="price">{price} TL</span><a aria-label="{e(title)}: ürünü incele" href="{base}urun/{slug}/">İncele <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a></div></div>
 </article>'''
 
 home=f'''<main id="icerik">
@@ -57,11 +57,11 @@ home=f'''<main id="icerik">
   <p class="eyebrow"><span></span>SİPARİŞ ÜZERİNE 3D BASKI</p>
   <h1 id="hero-title">Küçük parçalar,<br><em>kişisel hediyeler.</em></h1>
   <p class="hero-sub">İsimli yılbaşı süsleri, eğlenceli masa aksesuarları ve günlük hayata renk katan 3D baskı ürünleri.</p>
-  <div class="hero-actions"><a class="button primary" href="#koleksiyon" data-open-category="Yılbaşı">Yılbaşı koleksiyonunu gör <span aria-hidden="true">↘</span></a><a class="button secondary" href="#koleksiyon" data-open-category="Tümü">Tüm ürünler</a></div>
+  <div class="hero-actions"><a class="button primary" href="#koleksiyon" data-open-category="Yılbaşı">Yılbaşı koleksiyonunu gör <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M8 15h7V8"/></svg></a><a class="button secondary" href="#koleksiyon" data-open-category="Tümü">Tüm ürünler</a></div>
  </div>
  <a class="hero-art" href="urun/geyik-yilbasi-susu/" aria-label="İsimli geyik yılbaşı süsünü incele">
   <img src="images/vitrin/orn.webp" alt="Üzerinde örnek harf bulunan geyik biçimli yılbaşı ağaç süsü" width="700" height="875" fetchpriority="high">
-  <span class="hero-chip">YILBAŞI KOLEKSİYONU</span><span class="hero-arrow" aria-hidden="true">↗</span>
+  <span class="hero-chip">YILBAŞI KOLEKSİYONU</span><span class="hero-arrow" aria-hidden="true"><svg class="inline-arrow" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></span>
  </a>
 </section>
 <div class="trust"><div class="wrap trust-row"><span><b>01</b> Siparişe göre üretim</span><span><b>02</b> Seçili ürünlerde kişiselleştirme</span><span><b>03</b> Shopier üzerinden ödeme</span></div></div>
@@ -96,10 +96,10 @@ for product in products:
     deadline='<p class="small-note">31 Aralık’a teslim garantisi yoktur.</p>' if cat=='Yılbaşı' else ''
     data={'@context':'https://schema.org','@type':'Product','name':title,'description':desc,'image':f'{SITE}/images/vitrin/{img}.webp','url':f'{SITE}{path}','brand':{'@type':'Brand','name':'LayerCat3D'}}
     part=f'''<main id="icerik" class="wrap detail">
- <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../../index.html#koleksiyon">← Ürünler</a><span aria-hidden="true">/</span><span>{e(cat)}</span></nav>
+ <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../../index.html#koleksiyon">Ürünlere dön</a><span aria-hidden="true">/</span><span>{e(cat)}</span></nav>
  <div class="product-grid"><figure class="product-picture"><img src="../../images/vitrin/{img}.webp" alt="{e(title)}" width="700" height="875" fetchpriority="high"><figcaption>Tasarım görseli. Renk tonu ve baskı dokusu değişebilir.</figcaption></figure>
  <section class="product-copy"><p class="eyebrow">{e(cat.upper())}</p><h1>{e(title)}</h1><p class="detail-intro">{e(intro)}</p><p class="detail-price">{price} TL</p>
- <a class="button primary buy" href="{buy}">Shopier’de satın al <span aria-hidden="true">↗</span></a><p class="small-note">Güncel fiyat, stok ve kargo Shopier’de.</p>{deadline}
+ <a class="button primary buy" href="{buy}">Shopier’de satın al <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a><p class="small-note">Güncel fiyat, stok ve kargo Shopier’de.</p>{deadline}
  <div class="product-notes"><h2>Ürün bilgisi</h2><p>{e(desc)}</p><dl><div><dt>Paket içeriği</dt><dd>{e(units)}</dd></div><div><dt>Üretim</dt><dd>Sipariş üzerine fiziksel 3D baskı</dd></div></dl></div>
  </section></div>
  <section class="related"><h2>Bunlara da göz at.</h2><div class="cards">{''.join(card(p,'../../') for p in related)}</div></section>
