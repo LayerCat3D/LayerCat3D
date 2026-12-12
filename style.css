@@ -162,3 +162,63 @@ html:has(.product-image-dialog[open]){overflow:hidden}
 @media(max-width:760px){.season-track{grid-auto-columns:calc((100% - 14px)/2)}}
 @media(max-width:550px){.season-heading{align-items:flex-start;flex-direction:column;gap:8px}.season-controls{align-self:flex-end}.season-controls button{width:44px;height:44px}.season-track{grid-auto-columns:78%;gap:10px}.season-label{padding:10px}.category-section{margin-block:20px 28px}}
 @media(prefers-reduced-motion:reduce){.season-track{scroll-behavior:auto}}
+
+/* Full-width seasonal display; constrained product text and controls. */
+:root{--wrap:1496px;--radius:18px}
+.store-home{background:#fbf8f5}
+.product .detail{max-width:1180px}
+.header-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px}
+.head-actions{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.head-instagram{display:inline-flex;align-items:center;gap:6px;background:var(--ink);border-color:var(--ink);color:#fff}
+.head-instagram:hover{background:var(--plum-d);border-color:var(--plum-d)}
+.head-instagram svg{width:17px;height:17px}
+.season-showcase{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 65% 110% at 93% 0%,#653c70 0%,transparent 67%),linear-gradient(130deg,#24142d,#392040 64%,#352040);color:#fff7ed;padding-block:clamp(30px,5vw,67px) clamp(23px,4vw,45px)}
+.season-showcase::before{content:"";position:absolute;z-index:-1;inset:0;opacity:.34;pointer-events:none;background:repeating-radial-gradient(ellipse at 100% 0%,transparent 0 22px,#e3b7e133 23px 24px,transparent 25px 33px);mask-image:linear-gradient(90deg,transparent 35%,#000)}
+.season-edition{display:inline-flex;align-items:center;gap:9px;border:1px solid #f7dcfa56;border-radius:999px;padding:5px 12px;color:#f3d7ef;letter-spacing:.11em;font-size:10px;font-weight:750;text-transform:uppercase}
+.season-edition .edition-star{width:8px;height:8px;background:#f6ca93;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.season-heading{margin:15px 0 21px}
+.season-heading h1{font-size:clamp(42px,6.4vw,90px);letter-spacing:-.065em}
+.season-heading h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:450;color:#f4cda4;letter-spacing:-.071em}
+.season-heading h1 a:hover{text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.025em}
+.season-sub{color:#ead9e7;max-width:490px;font-size:clamp(14px,1.6vw,17px)}
+.season-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.season-controls button{background:#ffffff17;border-color:#f7dcfa66;color:#fff7ed}
+.season-controls button:not(:disabled):hover{background:#ffffff32}
+.season-showcase :focus-visible{outline-color:#f4cda4}
+.season-track{grid-auto-columns:calc((100% - 56px)/5);scrollbar-color:#d4a5d4 #2d1c34}
+.season-tile{background:#fffaf3;color:var(--ink);border-color:#f7dcfa60}
+.season-image{background:#211a24;aspect-ratio:1.17}
+.season-image img{object-fit:contain;object-position:center}
+.season-label{min-height:74px}
+.home-directory .collection-preview{padding:clamp(25px,4vw,52px) 0}
+.home-directory .collection-preview+.collection-preview{border-top:1px solid var(--line)}
+.home-directory .collection-paper:nth-of-type(odd){background:#f6f1ed}
+.home-directory .collection-rose{background:linear-gradient(105deg,#f6e4e5,#fff5ed);color:#3d2331}
+.collection-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.collection-heading h2{font-size:clamp(25px,3.6vw,46px);line-height:1.07;margin:0;letter-spacing:-.055em}
+.collection-heading h2 a:hover{color:var(--plum);text-decoration:underline;text-underline-offset:.12em;text-decoration-thickness:.04em}
+.collection-heading .eyebrow{font-size:10px;margin-bottom:8px;color:var(--plum)}
+.collection-link{display:inline-flex;min-height:44px;align-items:center;gap:6px;justify-content:center;color:var(--plum-d);border:1px solid #d2c0d8;background:#ffffff7d;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:720;white-space:nowrap}
+.collection-link:hover{color:white;background:var(--plum-d);border-color:var(--plum-d)}
+.collection-link svg{width:14px;height:14px;flex-shrink:0}
+.collection-link-light{color:#fff7ed;background:#ffffff16;border-color:#f7dcfa66}
+.collection-link-light:hover{color:var(--depth);background:#f4cda4;border-color:#f4cda4}
+.collection-preview .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+.collection-preview .card-image,.collection-page .card-image{aspect-ratio:5/4;background:#211a24}
+.collection-preview .card-image img,.collection-page .card-image img{object-fit:contain;object-position:center}
+.collection-preview .card-kicker{display:none}
+.collection-preview .card h3{font-size:clamp(14px,1.27vw,18px)}
+.collection-preview .card-intro{display:none}
+.collection-preview .card-body{gap:12px}
+.collection-page{padding-top:24px}
+.collection-page-intro{padding-block:10px 7px}
+.collection-page-intro h1{font-size:clamp(38px,6.5vw,77px);margin-block:6px 4px}
+.collection-page-intro p:not(.eyebrow){color:var(--muted);max-width:570px;margin:10px 0 0}
+.collection-page .category-section h2{font-size:clamp(24px,3vw,38px)}
+.collection-page .filters{justify-content:flex-start;row-gap:10px}
+.collection-page .filter-fields{margin-inline-start:auto}
+@media(max-width:1190px){.season-track{grid-auto-columns:calc((100% - 42px)/4)}.collection-preview .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.season-track{grid-auto-columns:calc((100% - 28px)/3)}.header-row{gap:8px}.header-row nav{gap:14px}.head-shop{display:none}}
+@media(max-width:760px){.header-row{grid-template-columns:1fr auto;row-gap:0;padding-block:9px 0}.header-row nav{display:flex;grid-column:1/-1;grid-row:2;gap:18px;border-top:1px solid var(--line);margin-top:8px}.primary-nav a{display:inline-flex;align-items:center;min-height:42px}.head-actions{grid-column:2;grid-row:1}.season-track{grid-auto-columns:calc((100% - 14px)/2)}.collection-preview .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.season-heading{gap:13px}.season-actions{width:100%;justify-content:space-between}.season-controls{align-self:auto}.season-track{grid-auto-columns:76%}.season-heading h1{line-height:.98}.collection-link{font-size:12px;padding-inline:10px}.collection-preview .card-body{gap:8px}.collection-page .filter-fields{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}

@@ -1,6 +1,6 @@
 'use strict';
 const area = document.getElementById('koleksiyon');
-if (area) {
+if (area?.querySelector('.filters')) {
   const toolbar = area.querySelector('.filters');
   const groups = [...area.querySelectorAll('[data-catalog-group]')].map(section => {
     const list = section.querySelector('.cards');

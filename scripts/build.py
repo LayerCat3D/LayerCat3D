@@ -22,19 +22,22 @@ def nav(base):
 <header class="site-header">
  <div class="wrap header-row">
   <a class="brand" href="{base}index.html" aria-label="LayerCat3D ana sayfa"><img src="{base}images/logo.jpg" width="46" height="46" alt=""><span>LayerCat<span class="brand-3d">3D</span><small>3D BASKI ATÖLYESİ</small></span></a>
-  <nav aria-label="Ana menü"><a href="{base}index.html#yilbasi" data-open-category="Yılbaşı">Yılbaşı</a><a href="{base}index.html#koleksiyon" data-open-category="Tümü">Ürünler</a><a href="{base}index.html#nasil">Nasıl sipariş verilir?</a></nav>
-  <a class="head-link" href="{SHOP}">Shopier mağazası <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a>
+  <nav class="primary-nav" aria-label="Ana menü"><a href="{base}kategori/">Ürünler</a><a href="{base}index.html#nasil">Nasıl sipariş verilir?</a></nav>
+  <div class="head-actions">
+   <a class="head-link head-shop" href="{SHOP}">Shopier</a>
+   <a class="head-link head-instagram" href="{INSTAGRAM}" aria-label="Instagram: @LayerCat3D"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M17.5 6.6h.01"/></svg>@LayerCat3D</a>
+  </div>
  </div>
 </header>'''
 
 def footer(base):
     return f'''<footer id="iletisim" class="site-footer"><div class="wrap footer-grid">
  <div><a class="footer-brand" href="{base}index.html">LayerCat3D</a><p>Sipariş üzerine 3D baskı.<br>Küçük hediyeler, kullanışlı tasarımlar.</p></div>
- <div><h2>Alışveriş</h2><a href="{base}index.html#koleksiyon">Ürün kataloğu</a><a href="{base}index.html#sss">Kargo ve iade</a><a href="{SHOP}">Shopier mağazası</a></div>
+ <div><h2>Alışveriş</h2><a href="{base}kategori/">Ürün kataloğu</a><a href="{base}index.html#sss">Kargo ve iade</a><a href="{SHOP}">Shopier mağazası</a></div>
  <div><h2>İletişim</h2><a href="{CONTACT}">Özel / toplu sipariş için WhatsApp</a><a href="{INSTAGRAM}">Instagram</a></div>
 </div><div class="wrap footer-bottom"><span>© LayerCat3D</span><span>Printing Purr-Fection</span></div></footer>'''
 
-def page(base,title,desc,path,image,content,kind='website',script=False):
+def page(base,title,desc,path,image,content,kind='website',script=False,layout=''):
     return f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
@@ -42,8 +45,8 @@ def page(base,title,desc,path,image,content,kind='website',script=False):
 <meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="LayerCat3D"><meta property="og:type" content="{kind}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/{image}">
-<link rel="stylesheet" href="{base}style.css">{f'<script src="{base}script.js" defer></script>' if script else ''}
-</head><body>{nav(base)}{content}{footer(base)}</body></html>'''
+<link rel="stylesheet" href="{base}style.css?v=5">{f'<script src="{base}script.js?v=5" defer></script>' if script else ''}
+</head><body class="{e(layout or kind)}">{nav(base)}{content}{footer(base)}</body></html>'''
 
 def card(p,base=''):
     slug,title,category,img,price,pid,intro,desc,units=p
@@ -56,35 +59,69 @@ def card(p,base=''):
  <p class="card-intro">{e(intro)}</p><div class="card-bottom"><span class="price{" inactive" if not pid else ""}">{price_text}</span><a aria-label="{e(title)}: ürünü incele" href="{base}urun/{slug}/">İncele <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a></div></div>
 </article>'''
 
-CATEGORY_ORDER = ('Yılbaşı','Sevgililer Günü','Kişiye Özel','Kumbaralar','Masa & Ev','Oyun','Anahtarlık','Çerçeveler')
+CATEGORIES = {
+    'Yılbaşı':'yilbasi',
+    'Sevgililer Günü':'sevgililer-gunu',
+    'Kişiye Özel':'kisiye-ozel',
+    'Kumbaralar':'kumbaralar',
+    'Masa & Ev':'masa-ve-ev',
+    'Oyun':'oyun',
+    'Anahtarlık':'anahtarlik',
+    'Çerçeveler':'cerceveler',
+}
+CATEGORY_BLURBS = {
+    'Yılbaşı':'Ağaç süslerinden masa dekoruna, yılbaşı için sipariş üzerine hazırlanan parçalar.',
+    'Sevgililer Günü':'Kedili figürler, kalp biçimli kutular ve iki kişilik hediyeler.',
+    'Kişiye Özel':'İsmini, baş harfini veya kendi mesajını taşıyan 3D baskı hediyeler.',
+    'Kumbaralar':'Hayvan figürlü, dekoratif masaüstü kumbaralar.',
+    'Masa & Ev':'Evde ve çalışma masasında kullanılabilecek düzenleyiciler, standlar ve aksesuarlar.',
+    'Oyun':'Masaüstü yapbozları, oyun aksesuarları ve ekipman standları.',
+    'Anahtarlık':'Çantaya ya da anahtarlara renk katan 3D baskı tasarımlar.',
+    'Çerçeveler':'Fotoğraflar ve küçük hatıralar için dekoratif çerçeveler.',
+}
+CATEGORY_ORDER = tuple(CATEGORIES)
 by_category = {key: [p for p in products if p[2] == key] for key in CATEGORY_ORDER}
 assert sum(map(len, by_category.values())) == len(products), 'Unrecognized category'
-seasons = by_category['Yılbaşı']
-filter_labels = ('Tümü',) + tuple(key for key, rows in by_category.items() if rows)
-filter_markup = ''.join(f'<button type="button" aria-pressed="{str(key == "Tümü").lower()}" data-category="{e(key)}">{e(key)}</button>' for key in filter_labels)
-category_markup = ''.join(
-    f'<section class="category-section" data-catalog-group aria-labelledby="catalog-category-{i}"><h3 id="catalog-category-{i}">{e(key)}</h3><div class="cards">{"".join(card(p) for p in rows)}</div></section>'
-    for i, (key, rows) in enumerate(by_category.items()) if rows
-)
+DISPLAY_LIMIT = 6
+
+def category_url(key,base=''):
+    return f'{base}kategori/{CATEGORIES[key]}/'
+
+def more_link(key,base='',extra=''):
+    n = len(by_category[key])
+    return f'<a class="collection-link {extra}" href="{category_url(key,base)}" aria-label="{e(key)}: {n} tasarımın tümünü gör">Tümünü gör<svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 15 15 5M8 5h7v7"/></svg></a>'
+
+def preview(key, rows):
+    featured = [p for p in rows if p[5]][:DISPLAY_LIMIT]
+    if not featured:
+        featured = rows[:DISPLAY_LIMIT]
+    tone = 'rose' if key == 'Sevgililer Günü' else 'paper'
+    return f"""<section class="collection-preview collection-{tone}" data-home-category="{e(key)}" aria-labelledby="preview-{CATEGORIES[key]}">
+ <div class="wrap">
+  <div class="collection-heading"><div><p class="eyebrow">KOLEKSİYON <span aria-hidden="true">·</span> {len(rows)} TASARIM</p><h2 id="preview-{CATEGORIES[key]}"><a href="{category_url(key)}">{e(key)}</a></h2></div>{more_link(key)}</div>
+  <div class="cards">{"".join(card(p) for p in featured)}</div>
+ </div>
+</section>"""
+
+seasons = [p for p in by_category['Yılbaşı'] if p[5]][:DISPLAY_LIMIT]
+other_previews = ''.join(preview(key,rows) for key,rows in by_category.items() if rows and key != 'Yılbaşı')
+
 def season_tile(p, index):
     slug,title,_,_,price,pid,*_=p
     priority = 'fetchpriority="high"' if index==0 else 'loading="lazy"'
     return f'<li><a class="season-tile" href="urun/{slug}/"><span class="season-image"><img src="{e(gallery[slug][0])}" alt="" width="700" height="875" {priority}></span><span class="season-label"><strong>{e(title)}</strong><span>{price} TL</span></span></a></li>'
 
-home=f'''<main id="icerik">
-<section class="season-showcase wrap" id="yilbasi" aria-labelledby="season-title">
- <div class="season-heading"><div><p class="eyebrow">SİPARİŞ ÜZERİNE 3D BASKI</p><h1 id="season-title">Yılbaşı koleksiyonu</h1><p class="season-sub">Ağaca, sofraya ve hediye paketlerine küçük bir dokunuş. <a href="#koleksiyon" data-open-category="Tümü">Tüm koleksiyonlara göz at</a>.</p></div>
- <div class="season-controls" hidden aria-label="Yılbaşı vitrinini kaydır"><button type="button" data-season-step="-1" aria-controls="season-track" aria-label="Önceki yılbaşı ürünleri">←</button><button type="button" data-season-step="1" aria-controls="season-track" aria-label="Sonraki yılbaşı ürünleri">→</button></div></div>
- <ul id="season-track" class="season-track" tabindex="0" aria-label="Yılbaşı ürünleri. İlerlemek için sağa veya sola kaydırın.">{"".join(season_tile(p,i) for i,p in enumerate(seasons))}</ul>
+home=f"""<main id="icerik">
+<section class="season-showcase" id="yilbasi" data-home-category="Yılbaşı" aria-labelledby="season-title">
+ <div class="wrap season-inner">
+  <span class="season-edition">LayerCat3D <span class="edition-star" aria-hidden="true"></span> SEZON SEÇKİSİ</span>
+  <div class="season-heading"><div><h1 id="season-title"><a href="{category_url('Yılbaşı')}">Yılbaşı <em>koleksiyonu</em></a></h1><p class="season-sub">Ağaca, sofraya ve hediye paketlerine küçük bir dokunuş. Sipariş üzerine 3D baskı.</p></div>
+  <div class="season-actions">{more_link('Yılbaşı',extra='collection-link-light')}<div class="season-controls" hidden aria-label="Yılbaşı vitrinini kaydır"><button type="button" data-season-step="-1" aria-controls="season-track" aria-label="Önceki yılbaşı ürünleri">←</button><button type="button" data-season-step="1" aria-controls="season-track" aria-label="Sonraki yılbaşı ürünleri">→</button></div></div></div>
+  <ul id="season-track" class="season-track" tabindex="0" aria-label="Yılbaşı seçkisi. İlerlemek için sağa veya sola kaydırın.">{"".join(season_tile(p,i) for i,p in enumerate(seasons))}</ul>
+ </div>
 </section>
 <div class="trust"><div class="wrap trust-row"><span><b>01</b> Siparişe göre üretim</span><span><b>02</b> Seçili ürünlerde kişiselleştirme</span><span><b>03</b> Shopier üzerinden ödeme</span></div></div>
-<section id="koleksiyon" class="wrap catalog" aria-labelledby="catalog-title">
- <div class="section-head"><div><p class="eyebrow">LAYERCAT KOLEKSİYONU</p><h2 id="catalog-title">Ürünleri keşfet.</h2></div><p>Güncel fiyat, stok ve kargo bilgisi Shopier’de görünür. Satışa kapalı eski tasarımlar koleksiyonda gösterilir.</p></div>
- <div class="filters" hidden><div class="filter-categories" role="group" aria-label="Kategoriler">
-  {filter_markup}
- </div><div class="filter-fields"><label><span class="visually-hidden">Ürün ara</span><input type="search" id="urun-ara" placeholder="Ürün ara…"></label><label><span class="visually-hidden">Fiyata göre sırala</span><select id="sirala"><option value="default">Öne çıkanlar</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option></select></label></div></div>
- <p class="results" id="sonuc" aria-live="polite" hidden></p>{category_markup}
-</section>
+<div class="home-directory" id="koleksiyon" aria-label="Koleksiyonlar">{other_previews}</div>
 <section id="nasil" class="process"><div class="wrap process-grid"><div><p class="eyebrow">NASIL SİPARİŞ VERİLİR?</p><h2>Siparişten baskıya.</h2></div><ol>
  <li><strong>Ürünü seç.</strong> <span>Ölçü ve içerik için ürün detayına bak.</span></li>
  <li><strong>Shopier’de tamamla.</strong> <span>Kişiye özel üründe ismi veya metni sipariş alanına yaz.</span></li>
@@ -96,8 +133,42 @@ home=f'''<main id="icerik">
  <details><summary>İade veya sipariş desteği için nereye yazabilirim?</summary><p>Sipariş numaranla <a href="{CONTACT}">bize ulaşabilirsin</a>. Satış ve iade koşullarını Shopier sipariş ekranında inceleyebilirsin.</p></details>
  <details><summary>Özel ölçü ya da toplu sipariş alıyor musunuz?</summary><p>İstediğin ölçüyü, adedi ve varsa logoyu konuşmak için <a href="{CONTACT}">WhatsApp’tan yazabilirsin</a>.</p></details>
 </div></section>
-</main>'''
-pack('index.html',page('', 'LayerCat3D | Kişiye Özel 3D Baskı Hediyeler', 'İsimli yılbaşı süsleri, kişiye özel hediyeler ve masa aksesuarları. Sipariş üzerine 3D baskı, Shopier üzerinden alışveriş.', '/', gallery['geyik-yilbasi-susu'][0], home,script=True).replace('href="style.css"', 'href="style.css?v=4"').replace('src="script.js"', 'src="script.js?v=4"'))
+</main>"""
+pack('index.html',page('', 'LayerCat3D | Kişiye Özel 3D Baskı Hediyeler', 'İsimli yılbaşı süsleri, kişiye özel hediyeler ve masa aksesuarları. Sipariş üzerine 3D baskı, Shopier üzerinden alışveriş.', '/', gallery[seasons[0][0]][0], home,script=True,layout='store-home'))
+
+def catalogue_filters(with_categories):
+    buttons = ''
+    if with_categories:
+        labels = ('Tümü',) + tuple(k for k,rows in by_category.items() if rows)
+        buttons = '<div class="filter-categories" role="group" aria-label="Kategoriler">' + ''.join(
+            f'<button type="button" aria-pressed="{str(k == "Tümü").lower()}" data-category="{e(k)}">{e(k)}</button>'
+            for k in labels
+        ) + '</div>'
+    return f"""<div class="filters" hidden>{buttons}<div class="filter-fields"><label><span class="visually-hidden">Ürün ara</span><input type="search" id="urun-ara" placeholder="Ürün ara…"></label><label><span class="visually-hidden">Fiyata göre sırala</span><select id="sirala"><option value="default">Öne çıkanlar</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option></select></label></div></div>
+ <p class="results" id="sonuc" aria-live="polite" hidden></p>"""
+
+def full_category_section(key,rows,base,heading=True):
+    idx=CATEGORIES[key]
+    title=f'<div class="collection-heading"><h2 id="catalog-category-{idx}"><a href="{category_url(key,base)}">{e(key)}</a></h2></div>' if heading else ''
+    labelled=f' aria-labelledby="catalog-category-{idx}"' if heading else f' aria-label="{e(key)} ürünleri"'
+    return f'<section class="category-section" data-catalog-group{labelled}>{title}<div class="cards">{"".join(card(p,base) for p in rows)}</div></section>'
+
+def catalogue_page(base,key=None):
+    title=key or 'Tüm ürünler'
+    desc=CATEGORY_BLURBS[key] if key else 'Yılbaşı, Sevgililer Günü, kişiye özel hediyeler ve diğer LayerCat3D koleksiyonları.'
+    crumb=f'<span aria-hidden="true">/</span><a href="{base}kategori/">Ürünler</a>' if key else ''
+    groups=(full_category_section(key,by_category[key],base,heading=False) if key else ''.join(full_category_section(k,rows,base) for k,rows in by_category.items() if rows))
+    return f"""<main id="icerik" class="wrap catalog collection-page">
+ <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="{base}index.html">Ana sayfa</a>{crumb}<span aria-hidden="true">/</span><span aria-current="page">{e(title)}</span></nav>
+ <div class="collection-page-intro"><p class="eyebrow">LAYERCAT3D KOLEKSİYONLARI</p><h1>{e(title)}</h1><p>{e(desc)}</p></div>
+ <div id="koleksiyon">{catalogue_filters(not key)}{groups}</div>
+</main>"""
+
+pack('kategori/index.html',page('../','Tüm Ürünler | LayerCat3D','Tüm LayerCat3D koleksiyonlarını kategoriye göre keşfet.','/kategori/',gallery[seasons[0][0]][0],catalogue_page('../'),script=True,layout='store-catalogue'))
+for key, rows in by_category.items():
+    if rows:
+        url=category_url(key)
+        pack(Path(url.strip('/'))/'index.html',page('../../',f'{key} | LayerCat3D',CATEGORY_BLURBS[key],'/'+url,gallery[rows[0][0]][0],catalogue_page('../../',key),script=True,layout='store-catalogue'))
 
 for product in products:
     slug,title,cat,img,price,pid,intro,desc,units=product
@@ -124,7 +195,7 @@ for product in products:
  <p class="small-note">STLFLIX tanıtım videosu. {video_note} <a href="{e(src)}">Videoyu doğrudan aç</a>.</p></section>
 """
     part=f'''<main id="icerik" class="wrap detail">
- <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../../index.html#koleksiyon">Ürünlere dön</a><span aria-hidden="true">/</span><span>{e(cat)}</span></nav>
+ <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../../kategori/">Ürünler</a><span aria-hidden="true">/</span><a href="{category_url(cat,'../../')}">{e(cat)}</a></nav>
  <div class="product-grid"><figure class="product-picture"><div class="product-images">{shots}</div><figcaption>Tasarım görselleri. Renk tonu ve baskı dokusu değişebilir. Büyütmek için görsele tıklayın.</figcaption></figure>
  <section class="product-copy"><p class="eyebrow">{e(cat.upper())}</p><h1>{e(title)}</h1><p class="detail-intro">{e(intro)}</p>{buy_html}{deadline}
  <div class="product-notes"><h2>Ürün bilgisi</h2><p>{e(desc)}</p><dl><div><dt>Paket içeriği</dt><dd>{e(units)}</dd></div><div><dt>Üretim</dt><dd>Sipariş üzerine fiziksel 3D baskı</dd></div>{sku_note}</dl></div>
@@ -136,6 +207,5 @@ for product in products:
  <script type="application/ld+json">{json.dumps(data,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </main>'''
     detail = page('../../',f'{title} | LayerCat3D',desc,path,gallery[slug][0],part,'product',script=True)
-    detail = detail.replace('"../../style.css"', ('"../../style.css?v=3"' if clip else '"../../style.css?v=2"')).replace('"../../script.js"', '"../../script.js?v=3"')
     pack(Path(path.strip('/'))/'index.html', detail)
-pack('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'  <url><loc>{SITE}{path}</loc></url>' for path in ['/']+[f'/urun/{p[0]}/' for p in products])+'\n</urlset>\n')
+pack('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'  <url><loc>{SITE}{path}</loc></url>' for path in ['/','/kategori/']+['/'+category_url(k) for k,rows in by_category.items() if rows]+[f'/urun/{p[0]}/' for p in products])+'\n</urlset>\n')
