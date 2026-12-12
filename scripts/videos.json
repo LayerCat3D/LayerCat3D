@@ -47,5 +47,101 @@
     "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Clean_Kitty_Kit_54f869eef3.webm",
     "source": "https://platform.stlflix.com/product/clean-kitty-kit",
     "note": "Video koleksiyonun tamamını gösterir. Bu ilanda yalnızca takı kutusu satılır."
+  },
+  "tree-trouble-kitty": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Tree_Trouble_Kitty_cf852c21c9.webm",
+    "source": "https://platform.stlflix.com/product/tree-trouble-kitty"
+  },
+  "sleeping-cat-christmas-ornament": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Sleeping_Cat_Christmas_Ornament_380d7580f9.webm",
+    "source": "https://platform.stlflix.com/product/sleeping-cat-christmas-ornament"
+  },
+  "santa-beard-ratchet": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Santa_Beard_Ratchet_ffe40d9772.webm",
+    "source": "https://platform.stlflix.com/product/santa-beard-ratchet"
+  },
+  "flex-pine-fidget": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Flex_Pine_Fidget_3ffa61a3a5.webm",
+    "source": "https://platform.stlflix.com/product/flex-pine-fidget"
+  },
+  "bear-star-gift-card-holder": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Bear_Star_d8eff2f367.webm",
+    "source": "https://platform.stlflix.com/product/bear-star-gift-card-holder"
+  },
+  "classic-charm-wreath": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Classic_Charm_Wreath_f1e23613f2.webm",
+    "source": "https://platform.stlflix.com/product/classic-charm-wreath"
+  },
+  "meltproof-coaster": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Meltproof_WEBM_7963bb10b4.webm",
+    "source": "https://platform.stlflix.com/product/meltproof-coaster"
+  },
+  "xmas-xpress": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Xmas_Xpress_WEBM_ab778ac721.webm",
+    "source": "https://platform.stlflix.com/product/xmas-xpress"
+  },
+  "flex-ornament-fidget": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Flex_Ornament_Fidget_f37931c836.webm",
+    "source": "https://platform.stlflix.com/product/flex-ornament-fidget"
+  },
+  "roly-poly-christmas-tree": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Roly_Poly_Christmas_Tree_e6158cf9d5.webm",
+    "source": "https://platform.stlflix.com/product/roly-poly-christmas-tree"
+  },
+  "rootolph-planter": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Rootolph_WEBM_d335c5223a.webm",
+    "source": "https://platform.stlflix.com/product/rootolph-planter"
+  },
+  "jolly-gnome-passthrough": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Jolly_Gnome_bb6a9bff6b.webm",
+    "source": "https://platform.stlflix.com/product/jolly-gnome-passthrough"
+  },
+  "cute-reindeer-phone-stand": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Cute_Reindeer_Phone_Stand_WEBM_4e693ec3ed.webm",
+    "source": "https://platform.stlflix.com/product/cute-reindeer-phone-stand"
+  },
+  "reindeer-treats-container": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Reindeer_Treats_WEBM_af71d655f8.webm",
+    "source": "https://platform.stlflix.com/product/reindeer-treats-container"
+  },
+  "love-kittens": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Love_Kittiens_webm_xmp_6ce593ac96.webm",
+    "source": "https://platform.stlflix.com/product/love-kittens"
+  },
+  "love-language-cats": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Love_Language_Cats_bc9de74eda.webm",
+    "source": "https://platform.stlflix.com/product/love-language-cats"
+  },
+  "heart-safe-container": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Heart_Safe_Container_WEBM_174b54e462.webm",
+    "source": "https://platform.stlflix.com/product/heart-safe-container"
+  },
+  "rosy-heart-wine-holder": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Rosy_Heart_d14947d13c.webm",
+    "source": "https://platform.stlflix.com/product/rosy-heart-wine-holder"
+  },
+  "love-letters-photo-holder": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Love_Letters_3b28cb286b.webm",
+    "source": "https://platform.stlflix.com/product/love-letters-photo-holder"
+  },
+  "stacked-hearts-planter": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Stacked_Hearts_0f8f5c6e64.webm",
+    "source": "https://platform.stlflix.com/product/stacked-hearts-planter"
+  },
+  "avocouple": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Avocouple_2bb5c11508.webm",
+    "source": "https://platform.stlflix.com/product/avocouple"
+  },
+  "twisted-rose": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Twisted_Rose_bc4c65bb89.webm",
+    "source": "https://platform.stlflix.com/product/twisted-rose"
+  },
+  "petal-heart-container": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Petal_Heart_Container_WEBM_f000e8e46b.webm",
+    "source": "https://platform.stlflix.com/product/petal-heart-container"
+  },
+  "love-pups": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Love_Pups_b1f148c8bb.webm",
+    "source": "https://platform.stlflix.com/product/love-pups"
   }
 }

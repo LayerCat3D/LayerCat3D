@@ -56,27 +56,34 @@ def card(p,base=''):
  <p class="card-intro">{e(intro)}</p><div class="card-bottom"><span class="price{" inactive" if not pid else ""}">{price_text}</span><a aria-label="{e(title)}: ürünü incele" href="{base}urun/{slug}/">İncele <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a></div></div>
 </article>'''
 
+CATEGORY_ORDER = ('Yılbaşı','Sevgililer Günü','Kişiye Özel','Kumbaralar','Masa & Ev','Oyun','Anahtarlık','Çerçeveler')
+by_category = {key: [p for p in products if p[2] == key] for key in CATEGORY_ORDER}
+assert sum(map(len, by_category.values())) == len(products), 'Unrecognized category'
+seasons = by_category['Yılbaşı']
+filter_labels = ('Tümü',) + tuple(key for key, rows in by_category.items() if rows)
+filter_markup = ''.join(f'<button type="button" aria-pressed="{str(key == "Tümü").lower()}" data-category="{e(key)}">{e(key)}</button>' for key in filter_labels)
+category_markup = ''.join(
+    f'<section class="category-section" data-catalog-group aria-labelledby="catalog-category-{i}"><h3 id="catalog-category-{i}">{e(key)}</h3><div class="cards">{"".join(card(p) for p in rows)}</div></section>'
+    for i, (key, rows) in enumerate(by_category.items()) if rows
+)
+def season_tile(p, index):
+    slug,title,_,_,price,pid,*_=p
+    priority = 'fetchpriority="high"' if index==0 else 'loading="lazy"'
+    return f'<li><a class="season-tile" href="urun/{slug}/"><span class="season-image"><img src="{e(gallery[slug][0])}" alt="" width="700" height="875" {priority}></span><span class="season-label"><strong>{e(title)}</strong><span>{price} TL</span></span></a></li>'
+
 home=f'''<main id="icerik">
-<section class="hero wrap" aria-labelledby="hero-title">
- <div class="hero-copy">
-  <p class="eyebrow"><span></span>SİPARİŞ ÜZERİNE 3D BASKI</p>
-  <h1 id="hero-title">Küçük parçalar,<br><em>kişisel hediyeler.</em></h1>
-  <p class="hero-sub">İsimli yılbaşı süsleri, eğlenceli masa aksesuarları ve günlük hayata renk katan 3D baskı ürünleri.</p>
-  <div class="hero-actions"><a class="button primary" href="#yilbasi" data-open-category="Yılbaşı">Yılbaşı koleksiyonunu gör <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M8 15h7V8"/></svg></a><a class="button secondary" href="#koleksiyon" data-open-category="Tümü">Tüm ürünler</a></div>
- </div>
- <a class="hero-art" href="urun/geyik-yilbasi-susu/" aria-label="İsimli geyik yılbaşı süsünü incele">
-  <img src="images/vitrin/orn.webp" alt="Üzerinde örnek harf bulunan geyik biçimli yılbaşı ağaç süsü" width="700" height="875" fetchpriority="high">
-  <span class="hero-chip">YILBAŞI KOLEKSİYONU</span><span class="hero-arrow" aria-hidden="true"><svg class="inline-arrow" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></span>
- </a>
+<section class="season-showcase wrap" id="yilbasi" aria-labelledby="season-title">
+ <div class="season-heading"><div><p class="eyebrow">SİPARİŞ ÜZERİNE 3D BASKI</p><h1 id="season-title">Yılbaşı koleksiyonu</h1><p class="season-sub">Ağaca, sofraya ve hediye paketlerine küçük bir dokunuş. <a href="#koleksiyon" data-open-category="Tümü">Tüm koleksiyonlara göz at</a>.</p></div>
+ <div class="season-controls" hidden aria-label="Yılbaşı vitrinini kaydır"><button type="button" data-season-step="-1" aria-controls="season-track" aria-label="Önceki yılbaşı ürünleri">←</button><button type="button" data-season-step="1" aria-controls="season-track" aria-label="Sonraki yılbaşı ürünleri">→</button></div></div>
+ <ul id="season-track" class="season-track" tabindex="0" aria-label="Yılbaşı ürünleri. İlerlemek için sağa veya sola kaydırın.">{"".join(season_tile(p,i) for i,p in enumerate(seasons))}</ul>
 </section>
 <div class="trust"><div class="wrap trust-row"><span><b>01</b> Siparişe göre üretim</span><span><b>02</b> Seçili ürünlerde kişiselleştirme</span><span><b>03</b> Shopier üzerinden ödeme</span></div></div>
 <section id="koleksiyon" class="wrap catalog" aria-labelledby="catalog-title">
- <span id="yilbasi" class="anchor" aria-hidden="true"></span>
  <div class="section-head"><div><p class="eyebrow">LAYERCAT KOLEKSİYONU</p><h2 id="catalog-title">Ürünleri keşfet.</h2></div><p>Güncel fiyat, stok ve kargo bilgisi Shopier’de görünür. Satışa kapalı eski tasarımlar koleksiyonda gösterilir.</p></div>
  <div class="filters" hidden><div class="filter-categories" role="group" aria-label="Kategoriler">
-  <button type="button" aria-pressed="true" data-category="Tümü">Tümü</button><button type="button" aria-pressed="false" data-category="Yılbaşı">Yılbaşı</button><button type="button" aria-pressed="false" data-category="Anahtarlık">Anahtarlık</button><button type="button" aria-pressed="false" data-category="Çerçeveler">Çerçeveler</button><button type="button" aria-pressed="false" data-category="Masa & Ev">Masa &amp; Ev</button><button type="button" aria-pressed="false" data-category="Kişiye Özel">Kişiye Özel</button><button type="button" aria-pressed="false" data-category="Oyun">Oyun</button><button type="button" aria-pressed="false" data-category="Kumbaralar">Kumbaralar</button>
+  {filter_markup}
  </div><div class="filter-fields"><label><span class="visually-hidden">Ürün ara</span><input type="search" id="urun-ara" placeholder="Ürün ara…"></label><label><span class="visually-hidden">Fiyata göre sırala</span><select id="sirala"><option value="default">Öne çıkanlar</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option></select></label></div></div>
- <p class="results" id="sonuc" aria-live="polite" hidden></p><div class="cards">{''.join(card(p) for p in products)}</div>
+ <p class="results" id="sonuc" aria-live="polite" hidden></p>{category_markup}
 </section>
 <section id="nasil" class="process"><div class="wrap process-grid"><div><p class="eyebrow">NASIL SİPARİŞ VERİLİR?</p><h2>Siparişten baskıya.</h2></div><ol>
  <li><strong>Ürünü seç.</strong> <span>Ölçü ve içerik için ürün detayına bak.</span></li>
@@ -90,7 +97,7 @@ home=f'''<main id="icerik">
  <details><summary>Özel ölçü ya da toplu sipariş alıyor musunuz?</summary><p>İstediğin ölçüyü, adedi ve varsa logoyu konuşmak için <a href="{CONTACT}">WhatsApp’tan yazabilirsin</a>.</p></details>
 </div></section>
 </main>'''
-pack('index.html',page('', 'LayerCat3D | Kişiye Özel 3D Baskı Hediyeler', 'İsimli yılbaşı süsleri, kişiye özel hediyeler ve masa aksesuarları. Sipariş üzerine 3D baskı, Shopier üzerinden alışveriş.', '/', gallery['geyik-yilbasi-susu'][0], home,script=True))
+pack('index.html',page('', 'LayerCat3D | Kişiye Özel 3D Baskı Hediyeler', 'İsimli yılbaşı süsleri, kişiye özel hediyeler ve masa aksesuarları. Sipariş üzerine 3D baskı, Shopier üzerinden alışveriş.', '/', gallery['geyik-yilbasi-susu'][0], home,script=True).replace('href="style.css"', 'href="style.css?v=4"').replace('src="script.js"', 'src="script.js?v=4"'))
 
 for product in products:
     slug,title,cat,img,price,pid,intro,desc,units=product
