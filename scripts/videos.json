@@ -1,0 +1,51 @@
+{
+  "kedili-yerlestirme-puzzle": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Cat_Packing_Puzzle_e98a0ecea5.mp4",
+    "source": "https://platform.stlflix.com/product/cat-packing-puzzle"
+  },
+  "kedi-kumbara": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Cat_ching_Coin_Bank_6763fa6db0.webm",
+    "source": "https://platform.stlflix.com/product/cat-ching-coin-bank"
+  },
+  "koyun-kumbara": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Count_Me_In_Coin_Bank_e8dd1ef9a1.webm",
+    "source": "https://platform.stlflix.com/product/count-me-in-coin-bank"
+  },
+  "cam-agaci-mini-tepsi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Christmas_Tree_3339eb3e11.webm",
+    "source": "https://platform.stlflix.com/product/christmas-tree-tray"
+  },
+  "yilbasi-corabi-tepsi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Stocking_Tray_4f3f7ff093.webm",
+    "source": "https://platform.stlflix.com/product/stocking-tray"
+  },
+  "kar-tanesi-mini-tepsi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Snowflake_Tray_9be97f3c83.webm",
+    "source": "https://platform.stlflix.com/product/snowflake-tray"
+  },
+  "organik-telefon-standi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Organic_Grip_WEBM_e5da14327f.webm",
+    "source": "https://platform.stlflix.com/product/organic-grip-phone-holder"
+  },
+  "kitap-okuma-standi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Book_Stand_8c9bb89bf0.webm",
+    "source": "https://platform.stlflix.com/product/book-stand"
+  },
+  "kedi-sukulent-saksisi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Cute_Cat_Planter_ce905e218d.webm",
+    "source": "https://platform.stlflix.com/product/cute-cat-planter"
+  },
+  "joy-con-pati-aparati": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Kitty_Paw_Controller_Grip_3a95e2f81b.webm",
+    "source": "https://platform.stlflix.com/product/kitty-paw-controller-grip"
+  },
+  "stick-to-the-beat-kulaklik-standi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Stick_to_the_Beat_9403625dd4.webm",
+    "source": "https://platform.stlflix.com/product/stick-to-the-beat-headphone-holder"
+  },
+  "kedi-patili-taki-kutusu": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Clean_Kitty_Kit_54f869eef3.webm",
+    "source": "https://platform.stlflix.com/product/clean-kitty-kit",
+    "note": "Video koleksiyonun tamamını gösterir. Bu ilanda yalnızca takı kutusu satılır."
+  }
+}

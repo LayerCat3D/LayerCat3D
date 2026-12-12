@@ -62,6 +62,7 @@ if (galleryDialog && typeof galleryDialog.showModal === 'function') {
     if (event.target === galleryDialog) galleryDialog.close();
   });
   galleryDialog.addEventListener('close', () => {
+    if (galleryDialog.open) return;
     largeImage.removeAttribute('src');
     if (trigger) trigger.focus({preventScroll: true});
     trigger = null;

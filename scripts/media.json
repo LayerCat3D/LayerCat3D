@@ -174,5 +174,17 @@
   "lc314": [
     "images/LC314-1.jpg",
     "images/LC314-2.jpg"
+  ],
+  "kedili-yerlestirme-puzzle": [
+    "images/vitrin/puzzle-1.webp",
+    "images/vitrin/puzzle-2.webp"
+  ],
+  "kedi-kumbara": [
+    "images/vitrin/cat-bank-1.webp",
+    "images/vitrin/cat-bank-2.webp"
+  ],
+  "koyun-kumbara": [
+    "images/vitrin/sheep-bank-1.webp",
+    "images/vitrin/sheep-bank-2.webp"
   ]
 }

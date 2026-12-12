@@ -1,4 +1,4 @@
-"""Regenerate the static storefront from the 10 verified LayerCat Shopier listings."""
+"""Regenerate the static storefront from the LayerCat catalog."""
 from html import escape as e
 from pathlib import Path
 import json
@@ -6,6 +6,7 @@ import json
 ROOT=Path(__file__).resolve().parent.parent
 gallery=json.loads((ROOT/'scripts/media.json').read_text(encoding='utf-8'))
 products=json.loads((ROOT/'scripts/catalog.json').read_text(encoding='utf-8'))
+videos=json.loads((ROOT/'scripts/videos.json').read_text(encoding='utf-8'))
 SITE='https://layercat3d.store'
 SHOP='https://www.shopier.com/LayerCat'
 CONTACT='https://wa.me/905439287380'
@@ -73,7 +74,7 @@ home=f'''<main id="icerik">
  <span id="yilbasi" class="anchor" aria-hidden="true"></span>
  <div class="section-head"><div><p class="eyebrow">LAYERCAT KOLEKSİYONU</p><h2 id="catalog-title">Ürünleri keşfet.</h2></div><p>Güncel fiyat, stok ve kargo bilgisi Shopier’de görünür. Satışa kapalı eski tasarımlar koleksiyonda gösterilir.</p></div>
  <div class="filters" hidden><div class="filter-categories" role="group" aria-label="Kategoriler">
-  <button type="button" aria-pressed="true" data-category="Tümü">Tümü</button><button type="button" aria-pressed="false" data-category="Yılbaşı">Yılbaşı</button><button type="button" aria-pressed="false" data-category="Anahtarlık">Anahtarlık</button><button type="button" aria-pressed="false" data-category="Çerçeveler">Çerçeveler</button><button type="button" aria-pressed="false" data-category="Masa & Ev">Masa &amp; Ev</button><button type="button" aria-pressed="false" data-category="Kişiye Özel">Kişiye Özel</button><button type="button" aria-pressed="false" data-category="Oyun">Oyun</button>
+  <button type="button" aria-pressed="true" data-category="Tümü">Tümü</button><button type="button" aria-pressed="false" data-category="Yılbaşı">Yılbaşı</button><button type="button" aria-pressed="false" data-category="Anahtarlık">Anahtarlık</button><button type="button" aria-pressed="false" data-category="Çerçeveler">Çerçeveler</button><button type="button" aria-pressed="false" data-category="Masa & Ev">Masa &amp; Ev</button><button type="button" aria-pressed="false" data-category="Kişiye Özel">Kişiye Özel</button><button type="button" aria-pressed="false" data-category="Oyun">Oyun</button><button type="button" aria-pressed="false" data-category="Kumbaralar">Kumbaralar</button>
  </div><div class="filter-fields"><label><span class="visually-hidden">Ürün ara</span><input type="search" id="urun-ara" placeholder="Ürün ara…"></label><label><span class="visually-hidden">Fiyata göre sırala</span><select id="sirala"><option value="default">Öne çıkanlar</option><option value="asc">Fiyat: düşükten yükseğe</option><option value="desc">Fiyat: yüksekten düşüğe</option></select></label></div></div>
  <p class="results" id="sonuc" aria-live="polite" hidden></p><div class="cards">{''.join(card(p) for p in products)}</div>
 </section>
@@ -104,19 +105,30 @@ for product in products:
     deadline='<p class="small-note">31 Aralık’a teslim garantisi yoktur.</p>' if cat=='Yılbaşı' else ''
     assert len(gallery[slug])>=2 and all((ROOT/x).is_file() for x in gallery[slug])
     data={'@context':'https://schema.org','@type':'Product','name':title,'description':desc,'image':f'{SITE}/{gallery[slug][0]}','url':f'{SITE}{path}','brand':{'@type':'Brand','name':'LayerCat3D'}}
+    clip=videos.get(slug)
+    video_html=''
+    if clip:
+        src=clip['url']
+        assert src.startswith('https://s3.us-east-2.amazonaws.com/static.stlflix.com/') and src.endswith(('.mp4','.webm')), src
+        mime='video/mp4' if src.endswith('.mp4') else 'video/webm'
+        video_note=e(clip.get('note', 'Baskı rengi ve dokusu değişebilir.'))
+        video_html=f"""<section class="product-video" aria-labelledby="product-video-title"><h2 id="product-video-title">Ürün videosu</h2>
+ <video controls playsinline preload="none" poster="../../{gallery[slug][0]}" aria-label="{e(title)} tanıtım videosu"><source src="{e(src)}" type="{mime}"></video>
+ <p class="small-note">STLFLIX tanıtım videosu. {video_note} <a href="{e(src)}">Videoyu doğrudan aç</a>.</p></section>
+"""
     part=f'''<main id="icerik" class="wrap detail">
  <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../../index.html#koleksiyon">Ürünlere dön</a><span aria-hidden="true">/</span><span>{e(cat)}</span></nav>
  <div class="product-grid"><figure class="product-picture"><div class="product-images">{shots}</div><figcaption>Tasarım görselleri. Renk tonu ve baskı dokusu değişebilir. Büyütmek için görsele tıklayın.</figcaption></figure>
  <section class="product-copy"><p class="eyebrow">{e(cat.upper())}</p><h1>{e(title)}</h1><p class="detail-intro">{e(intro)}</p>{buy_html}{deadline}
  <div class="product-notes"><h2>Ürün bilgisi</h2><p>{e(desc)}</p><dl><div><dt>Paket içeriği</dt><dd>{e(units)}</dd></div><div><dt>Üretim</dt><dd>Sipariş üzerine fiziksel 3D baskı</dd></div>{sku_note}</dl></div>
  </section></div>
- <section class="related"><h2>Bunlara da göz at.</h2><div class="cards">{''.join(card(p,'../../') for p in related)}</div></section>
+{video_html} <section class="related"><h2>Bunlara da göz at.</h2><div class="cards">{''.join(card(p,'../../') for p in related)}</div></section>
  <dialog id="product-image-dialog" class="product-image-dialog" aria-label="Büyük ürün görseli">
   <div class="product-image-dialog-inner"><form method="dialog"><button autofocus type="submit">Kapat <span aria-hidden="true">×</span></button></form><img alt=""></div>
  </dialog>
  <script type="application/ld+json">{json.dumps(data,ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 </main>'''
     detail = page('../../',f'{title} | LayerCat3D',desc,path,gallery[slug][0],part,'product',script=True)
-    detail = detail.replace('"../../style.css"', '"../../style.css?v=2"').replace('"../../script.js"', '"../../script.js?v=2"')
+    detail = detail.replace('"../../style.css"', ('"../../style.css?v=3"' if clip else '"../../style.css?v=2"')).replace('"../../script.js"', '"../../script.js?v=3"')
     pack(Path(path.strip('/'))/'index.html', detail)
 pack('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'  <url><loc>{SITE}{path}</loc></url>' for path in ['/']+[f'/urun/{p[0]}/' for p in products])+'\n</urlset>\n')

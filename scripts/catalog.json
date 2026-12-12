@@ -66,6 +66,39 @@
     "1 adet"
   ],
   [
+    "kedili-yerlestirme-puzzle",
+    "Kedili yerleştirme puzzle’ı",
+    "Oyun",
+    "puzzle-1",
+    349,
+    54156656,
+    "Kedi biçimli parçaları kutunun içine sığdır.",
+    "Kutu ve yapboz parçaları dahildir. Kutu yaklaşık 3 cm yüksekliğindedir. Küçük parçalar içerir; küçük çocuklara uygun değildir.",
+    "1 kutu ve yapboz parçaları"
+  ],
+  [
+    "kedi-kumbara",
+    "Cat-ching! Kedi kumbara",
+    "Kumbaralar",
+    "cat-bank-1",
+    699,
+    54156682,
+    "Madeni paraların nöbetçisi bir kedi.",
+    "Kedi biçimli dekoratif kumbara. Yaklaşık 15 cm yüksekliğindedir. Görseldeki aksesuarlar dahil değildir. Oyuncak değildir.",
+    "1 kumbara"
+  ],
+  [
+    "koyun-kumbara",
+    "Count Me In koyun kumbara",
+    "Kumbaralar",
+    "sheep-bank-1",
+    649,
+    54156680,
+    "Koyun biçimli, masaüstü bir birikim köşesi.",
+    "Koyun biçimli dekoratif kumbara. Yaklaşık 13 cm yüksekliğindedir. Görseldeki aksesuarlar dahil değildir. Oyuncak değildir.",
+    "1 kumbara"
+  ],
+  [
     "organik-telefon-standi",
     "Organik telefon standı",
     "Masa & Ev",
