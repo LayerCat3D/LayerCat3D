@@ -19,14 +19,21 @@ def pack(path, contents):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(contents,encoding='utf-8')
 
-def nav(base):
+def nav(base,home=False):
+    shop_cta=f'<a class="head-link head-shop" href="{SHOP}">Shopier</a>'
+    if home:
+        shop_cta=f'''<div class="shopier-peek">
+    <picture class="shopier-peek-art"><source media="(prefers-reduced-motion: reduce)" srcset="{base}images/dekor/shopier-kurabiye-kedisi.png">
+     <img id="cookie-cat" src="{base}images/dekor/shopier-kurabiye-kedisi.gif" data-still="{base}images/dekor/shopier-kurabiye-kedisi.png" width="170" height="102" alt="">
+    </picture>{shop_cta}<button class="cookie-toggle" type="button" aria-pressed="false" aria-label="Kedi animasyonunu duraklat" aria-controls="cookie-cat" title="Animasyonu duraklat" hidden>Ⅱ</button>
+   </div>'''
     return f'''<a class="skip" href="#icerik">Ana içeriğe geç</a>
 <header class="site-header">
  <div class="wrap header-row">
   <a class="brand" href="{base}index.html" aria-label="LayerCat3D ana sayfa"><img src="{base}images/logo.jpg" width="46" height="46" alt=""><span>LayerCat<span class="brand-3d">3D</span><small>3D BASKI ATÖLYESİ</small></span></a>
   <nav class="primary-nav" aria-label="Ana menü"><a href="{base}kategori/">Ürünler</a><a href="{base}index.html#nasil">Nasıl sipariş verilir?</a></nav>
   <div class="head-actions">
-   <a class="head-link head-shop" href="{SHOP}">Shopier</a>
+   {shop_cta}
    <a class="head-link head-instagram" href="{INSTAGRAM}" aria-label="Instagram: @LayerCat3D"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M17.5 6.6h.01"/></svg>@LayerCat3D</a>
   </div>
  </div>
@@ -40,7 +47,7 @@ def footer(base):
 </div><div class="wrap footer-bottom"><span>© LayerCat3D</span><span>Printing Purr-Fection</span></div></footer>'''
 
 def page(base,title,desc,path,image,content,kind='website',script=False,layout=''):
-    cookie_assets=f'<link rel="stylesheet" href="{base}cookie.css"><script src="{base}cookie.js" defer></script>' if layout=='store-home' else ''
+    cookie_assets=f'<link rel="stylesheet" href="{base}cookie.css?v=2"><script src="{base}cookie.js" defer></script>' if layout=='store-home' else ''
     return f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
@@ -49,7 +56,7 @@ def page(base,title,desc,path,image,content,kind='website',script=False,layout='
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}/{image}">
 <link rel="stylesheet" href="{base}style.css?v=5">{f'<script src="{base}script.js?v=5" defer></script>' if script else ''}{cookie_assets}
-</head><body class="{e(layout or kind)}">{nav(base)}{content}{footer(base)}</body></html>'''
+</head><body class="{e(layout or kind)}">{nav(base,home=layout=='store-home')}{content}{footer(base)}</body></html>'''
 
 def is_personal(p):
     return p[2]=='Kişiye Özel' or 'kişiye özel' in p[8].casefold()
@@ -138,11 +145,7 @@ home=f"""<main id="icerik">
  <li><strong>Shopier’de tamamla.</strong> <span>Kişiye özel üründe ismi veya metni sipariş alanına yaz.</span></li>
  <li><strong>Biz hazırlayalım.</strong> <span>Ürün sipariş üzerine basılır ve kargoya verilir.</span></li>
  </ol>
- <aside class="cookie-buddy" aria-label="LayerCat’in kurabiye molası">
-  <picture><source media="(prefers-reduced-motion: reduce)" srcset="images/dekor/kurabiye-kedisi.png">
-   <img id="cookie-cat" src="images/dekor/kurabiye-kedisi.gif" data-still="images/dekor/kurabiye-kedisi.png" width="240" height="174" loading="lazy" alt="Patileriyle tepside kurabiye şekillendiren kedi.">
-  </picture><button class="cookie-toggle" type="button" aria-pressed="false" aria-label="Kedi animasyonunu duraklat" aria-controls="cookie-cat" title="Animasyonu duraklat" hidden>Ⅱ</button>
- </aside></div></section>
+</div></section>
 <section id="sss" class="wrap faq"><div><p class="eyebrow">MERAK EDİLENLER</p><h2>Sık sorulanlar.</h2></div><div class="faq-list">
  <details><summary>Kargo ücreti nerede görünür?</summary><p>Güncel kargo ücreti ve sipariş toplamı Shopier sepetinde görünür. Sipariş üzerine üretim yapılır; yılbaşı ürünleri için 31 Aralık’a teslim garantisi yoktur.</p></details>
  <details><summary>İsim veya yazı nasıl eklenir?</summary><p>Kişiye özel ürünlerde ismi veya yazıyı Shopier sipariş ekranındaki özelleştirme alanına yazabilirsin. Ürün sayfasında karakter sınırı belirtilir.</p></details>
