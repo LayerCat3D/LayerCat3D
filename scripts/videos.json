@@ -143,5 +143,23 @@
   "love-pups": {
     "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Love_Pups_b1f148c8bb.webm",
     "source": "https://platform.stlflix.com/product/love-pups"
+  },
+  "isimli-kalpli-fotograf-standi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Loving_customizable_photo_holder_9226acbc2c.webm"
+  },
+  "isimli-spor-topu-standi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Customizable_Ball_Stand_5d1d0cabb0.webm"
+  },
+  "isimli-oyun-karti-tutucu": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Customizable_Card_Holder_9c14414a73.webm"
+  },
+  "tropik-kisiye-ozel-mesaj-panosu": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Hawaiian_Customizable_Plaque_77b35e2b57.webm"
+  },
+  "isimli-hatira-madalyasi": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/You_re_a_Winner_Medal_d781d36082.webm"
+  },
+  "gotik-kisiye-ozel-mesaj-panosu": {
+    "url": "https://s3.us-east-2.amazonaws.com/static.stlflix.com/Graveyard_Thoughts_Plaques_126660da3d.webm"
   }
 }

@@ -282,5 +282,57 @@
   "love-pups": [
     "images/vitrin/love-pups-1.webp",
     "images/vitrin/love-pups-2.webp"
+  ],
+  "mw-isimli-bardak-isaretleyicisi": [
+    "images/vitrin/mw-isimli-bardak-isaretleyicisi-1.webp",
+    "images/vitrin/mw-isimli-bardak-isaretleyicisi-2.webp"
+  ],
+  "mw-dalga-isim-etiketi": [
+    "images/vitrin/mw-dalga-isim-etiketi-1.webp",
+    "images/vitrin/mw-dalga-isim-etiketi-2.webp"
+  ],
+  "isimli-kalpli-fotograf-standi": [
+    "images/vitrin/isimli-kalpli-fotograf-standi-1.webp",
+    "images/vitrin/isimli-kalpli-fotograf-standi-2.webp"
+  ],
+  "isimli-spor-topu-standi": [
+    "images/vitrin/isimli-spor-topu-standi-1.webp",
+    "images/vitrin/isimli-spor-topu-standi-2.webp"
+  ],
+  "isimli-oyun-karti-tutucu": [
+    "images/vitrin/isimli-oyun-karti-tutucu-1.webp",
+    "images/vitrin/isimli-oyun-karti-tutucu-2.webp"
+  ],
+  "tropik-kisiye-ozel-mesaj-panosu": [
+    "images/vitrin/tropik-kisiye-ozel-mesaj-panosu-1.webp",
+    "images/vitrin/tropik-kisiye-ozel-mesaj-panosu-2.webp"
+  ],
+  "isimli-hatira-madalyasi": [
+    "images/vitrin/isimli-hatira-madalyasi-1.webp",
+    "images/vitrin/isimli-hatira-madalyasi-2.webp"
+  ],
+  "gotik-kisiye-ozel-mesaj-panosu": [
+    "images/vitrin/gotik-kisiye-ozel-mesaj-panosu-1.webp",
+    "images/vitrin/gotik-kisiye-ozel-mesaj-panosu-2.webp"
+  ],
+  "isimli-kapi-askisi": [
+    "images/vitrin/isimli-kapi-askisi-1.webp",
+    "images/vitrin/isimli-kapi-askisi-2.webp"
+  ],
+  "piksel-konusma-balonu": [
+    "images/vitrin/piksel-konusma-balonu-1.webp",
+    "images/vitrin/piksel-konusma-balonu-2.webp"
+  ],
+  "yazili-duzen-kutusu": [
+    "images/vitrin/yazili-duzen-kutusu-1.webp",
+    "images/vitrin/yazili-duzen-kutusu-2.webp"
+  ],
+  "isimli-mini-yilbasi-cucesi": [
+    "images/vitrin/isimli-mini-yilbasi-cucesi-1.webp",
+    "images/vitrin/isimli-mini-yilbasi-cucesi-2.webp"
+  ],
+  "yazili-hediye-notu-karti": [
+    "images/vitrin/yazili-hediye-notu-karti-1.webp",
+    "images/vitrin/yazili-hediye-notu-karti-2.webp"
   ]
 }
