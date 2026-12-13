@@ -9,6 +9,7 @@ products=json.loads((ROOT/'scripts/catalog.json').read_text(encoding='utf-8'))
 videos=json.loads((ROOT/'scripts/videos.json').read_text(encoding='utf-8'))
 personalization=json.loads((ROOT/'scripts/personalization.json').read_text(encoding='utf-8'))
 sources=json.loads((ROOT/'scripts/product-sources.json').read_text(encoding='utf-8'))
+new_release=json.loads((ROOT/'scripts/new-release.json').read_text(encoding='utf-8'))
 SITE='https://layercat3d.store'
 SHOP='https://www.shopier.com/LayerCat'
 CONTACT='https://wa.me/905439287380'
@@ -64,7 +65,8 @@ def is_personal(p):
 def card(p,base=''):
     slug,title,category,img,price,pid,intro,desc,units=p
     photo=gallery[slug][0]
-    price_text=f'{price} TL' if pid else 'Satışa kapalı'
+    status=new_release.get(slug,{}).get('status')
+    price_text=f'{price} TL' if pid else ('Tasarım önizlemesi' if status=='preview' else 'Yakında' if status=='pending' else 'Satışa kapalı')
     personal='1' if is_personal(p) else '0'
     return f'''<article class="card" data-category="{e(category)}" data-personal="{personal}" data-price="{price if price is not None else ''}" data-search="{e(slug+' '+desc+' '+units)}">
  <a class="card-image" href="{base}urun/{slug}/" tabindex="-1" aria-hidden="true"><img src="{base}{photo}" alt="{e(title)}" loading="lazy" width="700" height="875"></a>
@@ -110,9 +112,10 @@ def more_link(key,base='',extra=''):
     return f'<a class="collection-link {extra}" href="{category_url(key,base)}" aria-label="{e(key)}: {n} tasarımın tümünü gör">Tümünü gör<svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 15 15 5M8 5h7v7"/></svg></a>'
 
 def preview(key, rows):
-    featured = [p for p in rows if p[5]][:DISPLAY_LIMIT]
+    existing = [p for p in rows if p[0] not in new_release] or rows
+    featured = [p for p in existing if p[5]][:DISPLAY_LIMIT]
     if not featured:
-        featured = rows[:DISPLAY_LIMIT]
+        featured = existing[:DISPLAY_LIMIT]
     tone = 'rose' if key == 'Sevgililer Günü' else 'paper'
     return f"""<section class="collection-preview collection-{tone}" data-home-category="{e(key)}" aria-labelledby="preview-{CATEGORIES[key]}">
  <div class="wrap">
@@ -123,6 +126,16 @@ def preview(key, rows):
 
 seasons = [p for p in by_category['Yılbaşı'] if p[5]][:DISPLAY_LIMIT]
 other_previews = ''.join(preview(key,collection_rows(key)) for key in CATEGORY_ORDER if collection_rows(key) and key != 'Yılbaşı')
+
+new_rows=[p for p in products if p[0] in new_release]
+new_feature_keys=('panda-pieces','cozy-snuggles-bookend','ghost-on-a-swing','whale-tale-bookmark','steady-bear','brake-time-wall-clock')
+new_feature=[p for key in new_feature_keys for p in new_rows if p[0]==key]
+new_url='kategori/yeni-tasarimlar/'
+new_teaser=f'''<section class="collection-preview collection-rose" id="yeni-tasarimlar" aria-labelledby="new-designs-title"><div class="wrap">
+ <div class="collection-heading"><div><p class="eyebrow">ATÖLYEDEN YENİ <span aria-hidden="true">·</span> {len(new_rows)} TASARIM</p><h2 id="new-designs-title"><a href="{new_url}">Yeni gelenler</a></h2></div><a class="collection-link" href="{new_url}" aria-label="Tüm yeni tasarımları gör">Tümünü gör <span aria-hidden="true">↗</span></a></div>
+ <p>Masa arkadaşları, kitaplık sürprizleri ve daha fazlası. Fotoğraflarına ve videolarına göz at.</p>
+ <div class="cards">{''.join(card(p) for p in new_feature)}</div>
+ </div></section>'''
 
 def season_tile(p, index):
     slug,title,_,_,price,pid,*_=p
@@ -139,6 +152,7 @@ home=f"""<main id="icerik">
  </div>
 </section>
 <div class="trust"><div class="wrap trust-row"><span><b>01</b> Siparişe göre üretim</span><span><b>02</b> Seçili ürünlerde kişiselleştirme</span><span><b>03</b> Shopier üzerinden ödeme</span></div></div>
+{new_teaser}
 <div class="home-directory" id="koleksiyon" aria-label="Koleksiyonlar">{other_previews}</div>
 <section id="nasil" class="process"><div class="wrap process-grid"><div><p class="eyebrow">NASIL SİPARİŞ VERİLİR?</p><h2>Siparişten baskıya.</h2></div><ol>
  <li><strong>Ürünü seç.</strong> <span>Ölçü ve içerik için ürün detayına bak.</span></li>
@@ -189,12 +203,24 @@ for key, rows in by_category.items():
         url=category_url(key)
         pack(Path(url.strip('/'))/'index.html',page('../../',f'{key} | LayerCat3D',CATEGORY_BLURBS[key],'/'+url,gallery[rows[0][0]][0],catalogue_page('../../',key),script=True,layout='store-catalogue'))
 
+new_groups=''.join(full_category_section(key,[p for p in new_rows if p[2]==key],'../../') for key in CATEGORY_ORDER if any(p[2]==key for p in new_rows))
+new_page=f'''<main id="icerik" class="wrap catalog collection-page">
+ <nav class="breadcrumb" aria-label="Sayfa yolu"><a href="../../">Ana sayfa</a><span aria-hidden="true">/</span><a href="../">Ürünler</a><span aria-hidden="true">/</span><span aria-current="page">Yeni gelenler</span></nav>
+ <div class="collection-page-intro"><p class="eyebrow">ATÖLYEDEN YENİ <span aria-hidden="true">·</span> {len(new_rows)} TASARIM</p><h1>Yeni gelenler</h1><p>STLFLIX seçkimizin fotoğraflarını ve tanıtım videolarını keşfet. Satışa açılan ürünlerin Shopier bağlantısı kendi sayfasında görünür.</p></div>
+ <div id="koleksiyon">{catalogue_filters(False)}{new_groups}</div>
+ </main>'''
+pack(Path(new_url)/'index.html',page('../../','Yeni gelenler | LayerCat3D','Yeni 3D baskı tasarımları, görselleri ve ürün videoları.','/'+new_url,gallery[new_feature[0][0]][0],new_page,script=True))
+
 for product in products:
     slug,title,cat,img,price,pid,intro,desc,units=product
     path=f'/urun/{slug}/'
     buy=f'{SHOP}/{pid}' if pid else ''
     shots=''.join(f'<a href="../../{src}" aria-label="{e(title)} — görsel {i} büyüt"><img src="../../{src}" alt="{e(title)} — görsel {i}" width="700" height="875" {"fetchpriority=high" if i==1 else "loading=lazy"}></a>' for i,src in enumerate(gallery[slug],1))
     buy_html=(f'<p class="detail-price">{price} TL</p><a class="button primary buy" href="{buy}">Shopier’de satın al <svg class="inline-arrow" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M8 5h7v7"/></svg></a><p class="small-note">Güncel fiyat, stok ve kargo Shopier’de.</p>' if pid else '<p class="archive-note"><strong>Eski koleksiyon</strong><br>Bu tasarım şu anda satışa açık değil.</p>')
+    if not pid and slug in new_release:
+        entry=new_release[slug]
+        badge='Tasarım önizlemesi · Satışta değil' if entry['status']=='preview' else 'Yakında'
+        buy_html=f'<p class="archive-note"><strong>{e(badge)}</strong><br>{e(entry["note"])}</p>'
     sku_note=f'<div><dt>Ürün kodu</dt><dd>{slug.upper()}</dd></div>' if slug.startswith('lc') else ''
     related=[p for p in products if p[0]!=slug and p[2]==cat and p[5]][:2]
     if not related:
@@ -232,4 +258,4 @@ for product in products:
 </main>'''
     detail = page('../../',f'{title} | LayerCat3D',desc,path,gallery[slug][0],part,'product',script=True)
     pack(Path(path.strip('/'))/'index.html', detail)
-pack('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'  <url><loc>{SITE}{path}</loc></url>' for path in ['/','/kategori/']+['/'+category_url(k) for k,rows in by_category.items() if rows]+[f'/urun/{p[0]}/' for p in products])+'\n</urlset>\n')
+pack('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'  <url><loc>{SITE}{path}</loc></url>' for path in ['/','/kategori/','/'+new_url]+['/'+category_url(k) for k,rows in by_category.items() if rows]+[f'/urun/{p[0]}/' for p in products])+'\n</urlset>\n')
